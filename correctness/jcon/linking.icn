@@ -1,0 +1,12 @@
+#SRC: JCON
+
+#  link1.icn -- part of special test of linking and argument handling
+
+link link2
+
+procedure main(args)
+   every write(decorate(!args))
+end
+
+#= library lib/link2.icn link2.icn
+#= args quick brown fox

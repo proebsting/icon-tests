@@ -1,0 +1,83 @@
+#!/bin/sh
+#
+#  conformance/run [-t secs] [-o file] impl [check...]
+#
+#  Runs the conformance checks under one implementation of Icon and
+#  writes the results as JSON Lines: one line for each check, in the
+#  form that conformance/README.md describes.
+#
+#  impl is an adapter: a name in ../impl (such as icont) or the path of
+#  one.  The checks are the .icn files given, or all those under
+#  conformance/checks.
+#
+#    -t secs   stop a check program after secs seconds (default 30)
+#    -o file   write the results to file, not standard output
+#
+#  It needs only a POSIX shell, awk and perl (for the time limit).
+
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(dirname "$here")
+. "$root/lib/adapter.sh"
+limit=30
+out=
+while [ $# -gt 0 ]; do
+    case $1 in
+    -t) limit=$2; shift 2;;
+    -o) out=$2; shift 2;;
+    -*) echo "usage: conformance/run [-t secs] [-o file] impl [check...]" >&2; exit 2;;
+    *) break;;
+    esac
+done
+[ $# -ge 1 ] || { echo "usage: conformance/run [-t secs] [-o file] impl [check...]" >&2; exit 2; }
+
+load_adapter "$1"; shift
+
+if [ -n "$out" ]; then
+    exec >"$out" || exit 2
+fi
+
+if [ $# -eq 0 ]; then
+    set -- $(cd "$here" && find checks -name '*.icn' | sort)
+    cd "$here" || exit 2
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/conform.XXXXXX") || exit 2
+trap 'rm -rf "$work"' EXIT
+
+n=0
+for check; do
+    n=$((n + 1))
+    # every program is built as check.icn: some implementations name
+    # what they make after the file (Jcon, a Java class), which a name
+    # such as g-col.icn would not suit
+    name=check
+    dir=$work/$n
+    mkdir -p "$dir"
+    # the program is the check with the library after it, so that the
+    # check's own lines keep their numbers; @DIR@ in the check is the
+    # directory in which it is built
+    sed "s|@DIR@|$dir|g" "$check" | cat - "$here/lib/conform.icn" >"$dir/$name.icn"
+    stdin=/dev/null
+    data=$(sed -n 's/^#= stdin  *//p' "$check")
+    if [ -n "$data" ]; then
+        stdin=$(dirname "$check")/$data
+    fi
+    if { modules "$check" "$here" "$dir" && (cd "$dir" && build "$name.icn" "$dir/$name.exe"); } >"$dir/build.txt" 2>&1 &&
+        [ -f "$dir/$name.exe" ]; then
+        built=yes
+        (cd "$dir" && "$root/lib/limit" "$limit" "$dir/$name.exe") \
+            <"$stdin" >"$dir/out.txt" 2>"$dir/err.txt"
+        rc=$?
+    else
+        built=no
+        rc=
+        : >"$dir/out.txt"
+        : >"$dir/err.txt"
+    fi
+    # the test as named from conformance/, whatever it was named as here
+    test=$(cd "$(dirname "$check")" && pwd)/$(basename "$check")
+    test=${test#"$here/"}
+    awk -v impl="$IMPL" -v config="$CONFIG" -v test="$test" -v built="$built" \
+        -v rc="$rc" -v limit="$limit" -f "$here/lib/emit.awk" \
+        "$here/lib/documents.txt" "$check" "$dir/build.txt" "$dir/err.txt" "$dir/out.txt"
+done

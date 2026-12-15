@@ -1,0 +1,224 @@
+#!/bin/sh
+#
+#  performance/run [-n runs] [-md file] impl... [-- name...]
+#  performance/run -s impl [-- name...]
+#
+#  Times Icon programs under one or more implementations of Icon.
+#
+#  impl is an adapter: a name in ../impl (such as icont) or the path of
+#  one.  The first is the standard: the times of the others are given as
+#  multiples of its times too.  The names are of programs of programs/;
+#  if there are none, all are timed.
+#
+#    -n runs   run each this many times, and take the least (default 3)
+#    -md file  write the times to file too, as Markdown
+#    -s        time nothing, and write the checksum of each program's
+#              output, as the file sums has them
+#
+#  The times are CPU seconds, user and system together, of running the
+#  program; translating it is not timed.  Each program is one source
+#  file: what it links is added to it, so nothing is asked of an
+#  implementation's linker.  Before it is timed, its output is checked
+#  (see check, below); one that gives the wrong output, or cannot be
+#  built, gets no time.
+#
+#  The exit status is 0 if every program was timed under every
+#  implementation.  It needs a POSIX shell, awk and the time command.
+
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(dirname "$here")
+. "$root/lib/adapter.sh"
+P=$here/programs
+usage() { echo "usage: performance/run [-n runs] [-md file] impl... [-- name...]" >&2; exit 2; }
+runs=3
+md=
+sums=
+while :; do
+    case $1 in
+    -n) runs=$2; shift 2 || usage;;
+    -md) md=$2; shift 2 || usage;;
+    -s) sums=1; shift;;
+    -*) usage;;
+    *) break;;
+    esac
+done
+impls=
+while [ $# -gt 0 ] && [ "$1" != -- ]; do
+    impls="$impls $1"
+    shift
+done
+[ -n "$impls" ] || usage
+[ "$1" = -- ] && shift
+[ $# -gt 0 ] || set -- concord deal ipxref queens rsg tgrlink geddump fib loop susp scan recgen
+for p; do
+    [ -f "$P/$p.icn" ] || { echo "performance/run: no program $p" >&2; exit 2; }
+done
+for i in $impls; do (load_adapter "$i") || exit 2; done
+if [ -n "$md" ]; then : >"$md" || exit 2; fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/perform.XXXXXX") || exit 2
+trap 'rm -rf "$work"' EXIT
+
+# single NAME: the program with what it links, as one source file
+single() {
+    grep -v '^link ' "$P/$1.icn"
+    for l in $(sed -n 's/^link //p' "$P/$1.icn" | tr ',' ' '); do
+        cat "$P/$l.icn"
+    done
+}
+
+# copies FILE N: N copies of FILE
+copies() {
+    i=0
+    while [ $i -lt "$2" ]; do cat "$1"; i=$((i + 1)); done
+}
+
+# prepare NAME: make the program's standard input, $work/input, and set
+# args to its arguments and times to how often it is run to be timed.
+# The standard workloads take hundredths of a second on a machine of
+# today, so they are larger here.  The data of tgrlink and geddump
+# cannot be made larger by repeating it, so the programs are repeated.
+prepare() {
+    args=
+    times=1
+    : >"$work/input"
+    case $1 in
+    concord) copies "$P/concord.dat" 4 >"$work/input";;
+    deal) args="-h 100000";;
+    ipxref) copies "$P/ipxref.dat" 64 >"$work/input";;
+    queens) args=-n12;;
+    rsg) sed 's/<poem>2500/<poem>100000/' "$P/rsg.dat" >"$work/input";;
+    tgrlink) args=$P/tgrlink.dat; times=10;;
+    geddump) args=$P/geddump.dat; times=10;;
+    esac
+}
+
+# check NAME EXE: is the program's output what it should be?  Its
+# checksum is compared with the one in sums.  A program that links post
+# writes about the implementation and its storage before and after its
+# own output, which is suppressed unless OUTPUT is set; what is not the
+# program's own is left out.
+check() {
+    OUTPUT=1 "$2" $args <"$work/input" >"$work/out.txt" 2>&1
+    if grep -q '^\*\*\* Benchmarking with output \*\*\*$' "$work/out.txt"; then
+        sed '1,/^\*\*\* Benchmarking with output \*\*\*$/d' "$work/out.txt" |
+            sed '/ elapsed time = /,$d' >"$work/own.txt"
+        mv "$work/own.txt" "$work/out.txt"
+    fi
+    sum=$(cksum <"$work/out.txt" | awk '{ print $1, $2 }')
+    if [ -n "$sums" ]; then
+        echo "$1 $sum"
+        return
+    fi
+    [ "$sum" = "$(sed -n "s/^$1 //p" "$here/sums")" ]
+}
+
+# cpu EXE: the least CPU seconds of $runs runs of the program $times times
+cpu() {
+    r=0
+    while [ $r -lt "$runs" ]; do
+        r=$((r + 1))
+        command -p time -p sh -c 'i=0
+            while [ $i -lt "$1" ]; do
+                "$2" $3 <"$4" >/dev/null 2>&1
+                i=$((i + 1))
+            done' sh "$times" "$1" "$args" "$work/input" 2>&1 |
+            awk '/^user/ { u = $2 } /^sys/ { s = $2 } END { printf "%.2f\n", u + s }'
+    done | sort -n | head -1
+}
+
+# label IMPL: the implementation's name for the tables
+label() {
+    (load_adapter "$1"
+    case $CONFIG in
+    default) echo "$IMPL";;
+    *) echo "$CONFIG" | grep -q '^-' && echo "$IMPL $CONFIG" || echo "$CONFIG";;
+    esac)
+}
+
+# the results, a line for each program: its name, and a time or "-" for
+# each implementation, with tabs between; the first line has the names
+results=$work/results
+{ printf program; for i in $impls; do printf '\t%s' "$(label "$i")"; done; echo; } >"$results"
+
+# table: the results as text: seconds, and multiples of the first's
+table() {
+    awk -F'\t' '
+    function name(s) { return substr(s, 1, 8) }
+    NR == 1 {
+        for (i = 2; i <= NF; i++) line = line sprintf(" %8s", name($i))
+        for (i = 3; i <= NF; i++) more = more sprintf(" %8s", name($i))
+        if (more != "") more = "   as multiples of " $2 ":" more
+        pad = length("   as multiples of " $2 ":")
+        printf "%-9s%s%s\n", "seconds", line, more
+        next
+    }
+    {
+        printf "%-9s", $1
+        for (i = 2; i <= NF; i++) printf " %8s", $i
+        if (NF > 2) printf "%" pad "s", ""
+        for (i = 3; i <= NF; i++)
+            printf " %8s", ($i != "-" && $2 != "-" && $2 > 0) ? sprintf("%.2f", $i / $2) : "-"
+        print ""
+    }' "$@"
+}
+
+[ -n "$sums" ] || table "$results"
+status=0
+for p; do
+    prepare "$p"
+    line=$p
+    k=0
+    for i in $impls; do
+        k=$((k + 1))
+        dir=$work/$p-$k
+        mkdir "$dir"
+        single "$p" >"$dir/$p.icn"
+        t=-
+        if ! (load_adapter "$i"; cd "$dir" && build "$p.icn" "$dir/$p.exe") >"$dir/build.txt" 2>&1 ||
+            [ ! -f "$dir/$p.exe" ]; then
+            echo "$p: not built by $(label "$i"): $(grep -v '^ *$' "$dir/build.txt" | head -1)" >&2
+            status=1
+        elif ! check "$p" "$dir/$p.exe"; then
+            echo "$p: wrong output from $(label "$i")" >&2
+            status=1
+        elif [ -z "$sums" ]; then
+            t=$(cpu "$dir/$p.exe")
+        fi
+        line="$line	$t"
+        rm -rf "$dir"
+    done
+    echo "$line" >>"$results"
+    [ -n "$sums" ] || { head -1 "$results"; echo "$line"; } | table | tail -1
+done
+
+[ -n "$md" ] && [ -z "$sums" ] || exit $status
+{
+    echo "- When: $(date '+%Y-%m-%d %H:%M')"
+    echo "- Machine: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m), $(uname -s) $(uname -r)"
+    echo "- Times: CPU seconds (user + system), the least of $runs runs; tgrlink and geddump are run 10 times"
+    echo
+    echo "## Seconds"
+    echo
+    awk -F'\t' '{
+        printf "|"; for (i = 1; i <= NF; i++) printf " %s |", $i; print ""
+        if (NR == 1) { printf "|---|"; for (i = 2; i <= NF; i++) printf "--:|"; print "" }
+    }' "$results"
+    if [ "$(head -1 "$results" | awk -F'\t' '{ print NF }')" -gt 2 ]; then
+        echo
+        awk -F'\t' '
+        NR == 1 {
+            printf "## As a multiple of the time of %s\n\nBelow 1 is faster than %s.\n\n| program |", $2, $2
+            for (i = 3; i <= NF; i++) printf " %s |", $i
+            printf "\n|---|"; for (i = 3; i <= NF; i++) printf "--:|"; print ""
+            next
+        }
+        {
+            printf "| %s |", $1
+            for (i = 3; i <= NF; i++)
+                printf " %s |", ($i != "-" && $2 != "-" && $2 > 0) ? sprintf("%.2f", $i / $2) : "-"
+            print ""
+        }' "$results"
+    fi
+} >"$md"
+exit $status

@@ -1,0 +1,120 @@
+#!/bin/sh
+#
+#  correctness/run [-t secs] [-k dir] [-u] impl [group | group/name ...]
+#
+#  Runs Icon programs under one implementation of Icon, and compares
+#  what each writes with what Icon 9 writes (name.std).
+#
+#  impl is an adapter: a name in ../impl (such as icont) or the path of
+#  one.  The groups are the directories here: language, jcon and
+#  messages.  If none is named, language and jcon are run: the programs
+#  of messages show the text of icont's run-time errors, tracebacks and
+#  traces, which an implementation need not copy (see README.md).
+#
+#    -t secs   stop a program after secs seconds (default 60)
+#    -k dir    keep the output of each program that fails, as
+#              dir/group-name.out
+#    -u        write what each program gives as its name.std, and compare
+#              nothing: for new programs, with icont as impl
+#
+#  A line is written for each program, and then a count.  The exit
+#  status is 0 if every program gave what it should.  It needs only a
+#  POSIX shell, awk and perl (for the time limit).
+
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(dirname "$here")
+. "$root/lib/adapter.sh"
+usage() { echo "usage: correctness/run [-t secs] [-k dir] [-u] impl [group | group/name ...]" >&2; exit 2; }
+limit=60
+keep=
+update=
+while getopts t:k:u opt; do
+    case $opt in
+    t) limit=$OPTARG;;
+    k) mkdir -p "$OPTARG" && keep=$(cd "$OPTARG" && pwd) || exit 2;;
+    u) update=1;;
+    *) usage;;
+    esac
+done
+shift $((OPTIND - 1))
+[ $# -ge 1 ] || usage
+load_adapter "$1"; shift
+[ $# -gt 0 ] || set -- language jcon
+cd "$here" || exit 2
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/correct.XXXXXX") || exit 2
+trap 'rm -rf "$work"' EXIT
+
+# programs: the programs that the arguments name, as group/name
+programs() {
+    for what; do
+        what=${what%/}
+        if [ -d "$what" ]; then
+            ls "$what" | sed -n "s|^\(.*\)\.icn\$|$what/\1|p"
+        elif [ -f "${what%.icn}.icn" ]; then
+            echo "${what%.icn}"
+        else
+            echo "$0: no group or program $what" >&2
+            return 1
+        fi
+    done
+}
+
+# try GROUP/NAME: run the program, leaving its output in $dir/out.txt.
+# It fails, with the reason in $why, if there is no such output.
+#
+# A program is built and run in a directory of its own, which has its
+# files (name.*) and nothing else.  It is built there by the name it has
+# here, since that is in what some write.  If there is a name.dat, that
+# is its standard input.  A line "#= args ..." in the program gives its
+# arguments.
+try() {
+    group=${1%/*}
+    name=${1##*/}
+    dir=$work/$name
+    rm -rf "$dir"
+    mkdir "$dir" && cp "$group/$name".* "$dir/" || return 1
+    if ! { modules "$1.icn" "$here/$group" "$dir" &&
+        (cd "$dir" && build "$name.icn" "$dir/$name.exe"); } >"$dir/build.txt" 2>&1 ||
+        [ ! -f "$dir/$name.exe" ]; then
+        why="not built: $(grep -v '^ *$' "$dir/build.txt" | head -1)"
+        return 1
+    fi
+    stdin=/dev/null
+    args=$(sed -n 's/^#= args  *//p' "$1.icn")
+    if [ -f "$dir/$name.dat" ]; then
+        stdin=$dir/$name.dat
+    fi
+    (cd "$dir" && "$root/lib/limit" "$limit" "$dir/$name.exe" $args) \
+        <"$stdin" >"$dir/out.txt" 2>&1
+    # (the status is not otherwise looked at: many programs end with an
+    # error, which their output shows)
+    if [ $? -eq 142 ]; then
+        why="stopped after $limit seconds"
+        return 1
+    fi
+}
+
+list=$(programs "$@") || exit 2
+n=0
+bad=0
+for p in $list; do
+    n=$((n + 1))
+    if ! try "$p"; then
+        bad=$((bad + 1))
+        echo "FAIL $p: $why"
+    elif [ -n "$update" ]; then
+        cp "$dir/out.txt" "$p.std"
+        echo "made $p.std"
+    elif cmp -s "$p.std" "$dir/out.txt"; then
+        echo "ok   $p"
+    else
+        bad=$((bad + 1))
+        lines=$(diff "$p.std" "$dir/out.txt" | grep -c '^[<>]')
+        echo "FAIL $p: output differs in $lines lines"
+        [ -z "$keep" ] || cp "$dir/out.txt" "$keep/$group-$name.out"
+    fi
+    rm -rf "$dir"
+done
+echo "$IMPL ($CONFIG): $((n - bad)) of $n programs ok"
+[ $bad -eq 0 ]

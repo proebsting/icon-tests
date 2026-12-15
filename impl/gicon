@@ -1,0 +1,6 @@
+# Adapter for gicon, Gcon built as Icon 9.5 alone (build.sh --gicon in
+# github.com/phonologus/gcon).  It links source.  GICON names gicon, if
+# it is not gicon on the search path.
+IMPL=gicon
+CONFIG=default
+build() { "${GICON:-gicon}" build -o "$2" "$1"; }

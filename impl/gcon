@@ -1,0 +1,6 @@
+# Adapter for Gcon (github.com/phonologus/gcon), a dialect of Icon that
+# also takes Icon programs.  It links source.  GCON names gcon, if it is
+# not gcon on the search path.
+IMPL=gcon
+CONFIG=default
+build() { "${GCON:-gcon}" build -o "$2" "$1"; }

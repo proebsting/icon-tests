@@ -1,0 +1,28 @@
+#!/usr/bin/perl
+#
+#  lib/limit SECS COMMAND [ARG...] -- run COMMAND, for SECS seconds at most
+#
+#  The exit status is the command's, or 142 if it was stopped because the
+#  time was up.  The command is in a process group of its own, and the
+#  whole group is stopped: a program made by icont, for one, is a shell
+#  script that runs another command.
+
+use strict;
+use warnings;
+use POSIX ();
+
+my $secs = shift @ARGV;
+my $pid = fork();
+die "limit: cannot fork: $!\n" unless defined $pid;
+if ($pid == 0) {
+    POSIX::setpgid(0, 0);
+    { no warnings 'exec'; exec { $ARGV[0] } @ARGV; }
+    print STDERR "limit: $ARGV[0]: $!\n";
+    POSIX::_exit(127);
+}
+POSIX::setpgid($pid, $pid);
+$SIG{ALRM} = sub { kill 'KILL', -$pid; waitpid $pid, 0; exit 142 };
+$SIG{$_} = sub { kill 'KILL', -$pid; exit 130 } for qw(INT TERM HUP);
+alarm $secs;
+waitpid $pid, 0;
+exit($? & 127 ? 128 + ($? & 127) : $? >> 8);
