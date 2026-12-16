@@ -1,0 +1,61 @@
+constant: unchanged
+variable: unchanged
+string: fails
+if: else
+not: succeeds
+return: fails 7
+alternative: 6
+operand: fails
+suspend: 1
+suspend: 1
+suspend: 2
+  limit 0
+  limit 2
+  gen c
+first limit that is not 0: c1
+  limit 0
+  limit 2
+  gen d
+limits: d1
+limits: d2
+  limit 0
+  limit 1
+  gen d
+limits: d1
+  limit 0
+  limit 5
+  gen d
+limits: d1
+limits: d2
+limits: d3
+  gen d fails
+  limit 0
+  limit 0
+all 0: unchanged
+  limit 0
+  limit 2
+  limit 4
+resumed: 4
+  limit 0
+  limit 2
+resumed, fails: fails
+  limit 0
+  limit 3
+  limit 2
+  gen f
+nested: f1
+nested: f2
+  limit 0
+  limit 2
+  gen g
+limit limited: g1
+limit limited: g2
+list: "no list"
+scan: 1
+  limit 0
+  limit 2
+  gen h
+co-expression: h1
+co-expression: h2
+reversible: 2
+then: 2

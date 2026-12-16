@@ -1,0 +1,80 @@
+#  limit.icn -- limitation, e1 \ e2, and above all a limit of 0
+#
+#  e2 is evaluated first.  If it is 0, e1 is not evaluated and the
+#  limitation goes back to e2 for another limit; so it does when e1 has no
+#  more results or the limit has been reached.
+
+procedure main()
+   local x, n, L, c
+
+   # a limit of 0, where the limitation is not resumed
+   x := "unchanged"
+   x := 3 \ 0
+   write("constant: ", x)
+   n := 0
+   x := gen("a", 3) \ n
+   write("variable: ", x)
+   write("string: ", (5 \ "0") | "fails")
+   write("if: ", if 5 \ 0 then "then" else "else")
+   write("not: ", (not (5 \ 0) & "succeeds") | "fails")
+   write("return: ", ret(0) | "fails", " ", ret(1) | "fails")
+   while 5 \ 0 do { write("in the loop"); break }
+   write("alternative: ", (5 \ 0) | (6 \ 1))
+   write("operand: ", ((5 \ 0) + 1) | "fails")
+
+   # and where it is
+   every write("every: ", gen("b", 3) \ 0)
+   every write("suspend: ", sus(0 to 2))
+
+   # e2 is a generator
+   x := gen("c", 3) \ lim(0, 2)
+   write("first limit that is not 0: ", x)
+   every write("limits: ", gen("d", 3) \ lim(0, 2, 0, 1, 0, 5))
+   x := "unchanged"
+   x := gen("e", 3) \ lim(0, 0)
+   write("all 0: ", x)
+
+   # what follows may fail, and resume the limitation
+   write("resumed: ", ((1 to 9) \ lim(0, 2, 4)) = 4)
+   write("resumed, fails: ", (((1 to 9) \ lim(0, 2)) = 4) | "fails")
+
+   # one inside another
+   every write("nested: ", (gen("f", 3) \ lim(2, 0)) \ lim(0, 3))
+   every write("limit limited: ", gen("g", 3) \ (lim(2, 3) \ 1))
+
+   # in a list, a scan and a co-expression
+   L := [5 \ 0] | "no list"
+   write("list: ", image(L))
+   "scan" ? write("scan: ", (move(1) \ 0) | &pos)
+   c := create gen("h", 3) \ lim(0, 2)
+   while write("co-expression: ", @c)
+
+   # a limit that is reached undoes nothing
+   x := 1
+   every (x <- 2) \ 1 do write("reversible: ", x)
+   write("then: ", x)
+end
+
+#  generate s1, s2 ... sn
+procedure gen(s, n)
+   write("  gen ", s)
+   every suspend s || (1 to n)
+   write("  gen ", s, " fails")
+end
+
+#  generate the arguments
+procedure lim(L[])
+   local n
+   every n := !L do {
+      write("  limit ", n)
+      suspend n
+      }
+end
+
+procedure ret(n)
+   return 7 \ n
+end
+
+procedure sus(n)
+   suspend (1 to 3) \ n
+end

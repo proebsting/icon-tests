@@ -8,7 +8,7 @@ its standard error together.  A program passes if it writes exactly that.
 
 | Group | Programs | What they are |
 |---|---|---|
-| `language` | 28 | the features of the language and their combinations |
+| `language` | 29 | the features of the language and their combinations |
 | `jcon` | 81 | Jcon's test suite, much of which is that of Icon 9 |
 | `messages` | 81 | run-time errors, tracebacks, `&trace`, `display` and `&dump`, with the text that `icont` writes |
 
