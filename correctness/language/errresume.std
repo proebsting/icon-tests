@@ -1,0 +1,52 @@
+operators, with an alternation as operand
+  neg -2
+  plus 2
+  complement 253
+  size 3
+  left 3
+  right 3
+  both 5
+  divide 2
+  concatenate "qz"
+  nested 6
+  field 5
+  subscript "b"
+  section "b"
+  to 1
+  list 3
+operators, with a generator as operand
+  left 3
+  right 3
+  neg -2
+  nested 6
+  concatenate "3z"
+functions and procedures
+  abs 2
+  (g "a")  (g 2)  result 3
+  (g 7)  called 7
+assignments
+  augmented 3
+  augmented 3
+  field 7
+  field a
+  element 7
+  keyword 2
+control structures
+  scan "a"
+  scan "abc"
+  condition 5
+  then 3
+  operand -2
+  compound -2
+  conjunction -2
+  case -2
+  limit -2
+  limit 0
+  break -2
+  alternation 2
+  return -2
+  suspend -2
+  suspend -3
+  every 3
+  every 4
+errors converted: 49

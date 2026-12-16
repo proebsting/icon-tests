@@ -1,0 +1,84 @@
+#  Error conversion resumes: where &error makes a run-time error a failure,
+#  the failure resumes the operands of the operation, as any other does,
+#  even in a statement, where nothing would resume them otherwise.
+
+record r(a)
+
+procedure main()
+    local x, y, L
+
+    &error := -1
+
+    write("operators, with an alternation as operand")
+    x := 0;  x := -([] | 2);            write("  neg ", image(x))
+    x := 0;  x := +([] | 2);            write("  plus ", image(x))
+    x := 0;  x := ~([] | 'abc');        write("  complement ", image(*x))
+    x := 0;  x := *(main | "abc");      write("  size ", image(x))
+    x := 0;  x := ([] | 2) + 1;         write("  left ", image(x))
+    x := 0;  x := 1 + ([] | 2);         write("  right ", image(x))
+    x := 0;  x := ([] | 2) + ([] | 3);  write("  both ", image(x))
+    x := 0;  x := 10 / (0 | 5);         write("  divide ", image(x))
+    x := 0;  x := ([] | "q") || "z";    write("  concatenate ", image(x))
+    x := 0;  x := (([] | 2) + 1) * 2;   write("  nested ", image(x))
+    x := 0;  x := (1 | r(5)).a;         write("  field ", image(x))
+    x := 0;  x := "abc"[[] | 2];        write("  subscript ", image(x))
+    x := 0;  x := "abcd"[([] | 2):3];   write("  section ", image(x))
+    x := 0;  x := ("x" | 1) to 2;       write("  to ", image(x))
+    x := 0;  x := [([] | 2) + 1, 2];    write("  list ", image(x[1]))
+
+    write("operators, with a generator as operand")
+    x := 0;  x := f() + 1;              write("  left ", image(x))
+    x := 0;  x := 1 + f();              write("  right ", image(x))
+    x := 0;  x := -f();                 write("  neg ", image(x))
+    x := 0;  x := f() * (f() + 1);      write("  nested ", image(x))
+    x := 0;  x := (f() + 1) || "z";     write("  concatenate ", image(x))
+
+    write("functions and procedures")
+    x := 0;  x := abs([] | -2);         write("  abs ", image(x))
+    x := 0;  x := g(f()) + 1;           write("  result ", image(x))
+    x := 0;  x := ([] | g)(7);          write("  called ", image(x))
+
+    write("assignments")
+    y := 1;  y +:= ([] | 2);            write("  augmented ", image(y))
+    y := 1;  y +:= f();                 write("  augmented ", image(y))
+    x := r(0);  (1 | x).a := 7;         write("  field ", x.a)
+    x := r(0);  (1 | x).a := f();       write("  field ", x.a)
+    L := [0];  L[[] | 1] := 7;          write("  element ", L[1])
+    &pos := 1;  "abc" ? { &pos := ([] | 2);  write("  keyword ", &pos) }
+
+    write("control structures")
+    x := 0;  ([] | "abc") ? x := move(1);          write("  scan ", image(x))
+    x := 0;  x := "abc" ? -([] | 2);               write("  scan ", image(x))
+    x := 0;  x := if ([] | 1) + 1 then 5;          write("  condition ", image(x))
+    x := 0;  x := if 1 then ([] | 2) + 1;          write("  then ", image(x))
+    x := 0;  x := -(if 1 then ([] | 2));           write("  operand ", image(x))
+    x := 0;  x := -{1; [] | 2};                    write("  compound ", image(x))
+    x := 0;  x := -(1 & ([] | 2));                 write("  conjunction ", image(x))
+    x := 0;  x := -(case 1 of { 1: [] | 2 });      write("  case ", image(x))
+    x := 0;  x := -(([] | 2) \ 2);                 write("  limit ", image(x))
+    x := 0;  x := -(([] | 2) \ 1);                 write("  limit ", image(x))
+    x := 0;  x := -(repeat break [] | 2);          write("  break ", image(x))
+    x := 0;  x := ([] + 1) | 2;                    write("  alternation ", image(x))
+    write("  return ", h())
+    every write("  suspend ", s())
+    every write("  every ", f() + 1)
+
+    write("errors converted: ", -1 - &error)
+end
+
+procedure f()
+    suspend "a" | 2 | 3
+end
+
+procedure g(x)
+    writes("  (g ", image(x), ")")
+    return x
+end
+
+procedure h()
+    return -([] | 2)
+end
+
+procedure s()
+    suspend -([] | 2 | 3)
+end
