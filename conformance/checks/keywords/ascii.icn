@@ -3,6 +3,7 @@
 #
 #@ keyword.ascii required the keyword &ascii exists
 #^ keyword.ascii book 306 Appendix D, Keywords, &ascii
+#" keyword.ascii The value of &ascii is a cset consisting of the 128 ASCII characters.
 #= compile-fail fail
 
 procedure main()

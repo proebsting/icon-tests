@@ -3,6 +3,7 @@
 #
 #@ keyword.main required the keyword &main exists
 #^ keyword.main book 309 Appendix D, Keywords, &main
+#" keyword.main The value of &main is the co-expression for the main procedure.
 #= compile-fail fail
 
 procedure main()

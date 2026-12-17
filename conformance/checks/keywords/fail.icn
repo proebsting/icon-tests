@@ -3,6 +3,7 @@
 #
 #@ keyword.fail required the keyword &fail exists
 #^ keyword.fail book 308 Appendix D, Keywords, &fail
+#" keyword.fail &fail produces no result.
 #= compile-fail fail
 
 procedure main()

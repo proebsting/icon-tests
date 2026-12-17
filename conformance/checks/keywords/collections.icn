@@ -3,6 +3,7 @@
 #
 #@ keyword.collections required the keyword &collections exists
 #^ keyword.collections book 306 Appendix D, Keywords, &collections
+#" keyword.collections &collections generates the total number of garbage collections followed by the numbers caused by allocation in the static, string, and block regions, respectively.
 #= compile-fail fail
 
 procedure main()

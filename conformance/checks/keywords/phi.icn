@@ -3,6 +3,7 @@
 #
 #@ keyword.phi required the keyword &phi exists
 #^ keyword.phi book 309 Appendix D, Keywords, &phi
+#" keyword.phi The value of &phi is the golden ratio, 1.61803...
 #= compile-fail fail
 
 procedure main()

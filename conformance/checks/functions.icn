@@ -5,196 +5,286 @@
 #
 #@ function.abs required the built-in function abs exists
 #^ function.abs book 275 Appendix D, Functions, abs(N1)
+#" function.abs abs(N1) produces the absolute value of N1.
 #@ function.acos required the built-in function acos exists
 #^ function.acos book 275 Appendix D, Functions, acos(r1)
+#" function.acos acos(r1) produces the arc cosine of r1 in the range of 0 to pi for r1 in the range of -1 to 1.
 #@ function.any required the built-in function any exists
 #^ function.any book 275 Appendix D, Functions, any(c, s, i1, i2)
+#" function.any any(c, s, i1, i2) succeeds and produces the position of the first character in s[i1:i2] if that character is in c; otherwise it fails.
 #@ function.args required the built-in function args exists
 #^ function.args book 276 Appendix D, Functions, args(p)
+#" function.args args(p) produces the number of arguments for procedure p.
 #@ function.asin required the built-in function asin exists
 #^ function.asin book 276 Appendix D, Functions, asin(r1)
+#" function.asin asin(r1) produces the arc sine of r1 in the range of -pi/2 to pi/2 for r1 in the range -1 to 1.
 #@ function.atan required the built-in function atan exists
 #^ function.atan book 276 Appendix D, Functions, atan(r1, r2)
+#" function.atan atan(r1, r2) produces the arc tangent of r1 / r2 in the range of -pi to pi with the sign of r1.
 #@ function.bal required the built-in function bal exists
 #^ function.bal book 276 Appendix D, Functions, bal(c1, c2, c3, s, i1, i2)
+#" function.bal bal(c1, c2, c3, s, i1, i2) generates the sequence of integer positions in s preceding a character of c1 in s[i1:i2] that is balanced with respect to characters in c2 and c3, but fails if there is no such position.
 #@ function.center required the built-in function center exists
 #^ function.center book 277 Appendix D, Functions, center(s1, i, s2)
+#" function.center center(s1, i, s2) produces a string of size i in which s1 is centered, with s2 used for padding at left and right as necessary.
 #@ function.char required the built-in function char exists
 #^ function.char book 277 Appendix D, Functions, char(i)
+#" function.char char(i) produces a one-character string whose internal representation is i.
 #@ function.chdir required the built-in function chdir exists
 #^ function.chdir book 277 Appendix D, Functions, chdir(s)
+#" function.chdir chdir(s) changes the current directory to s but fails if there is no such directory or if the change cannot be made.
 #@ function.close required the built-in function close exists
 #^ function.close book 277 Appendix D, Functions, close(f)
+#" function.close close(f) closes f.
 #@ function.collect required the built-in function collect exists
 #^ function.collect book 278 Appendix D, Functions, collect(i1, i2)
+#" function.collect collect(i1, i2) causes a garbage collection in region i1, requesting i2 bytes of space in that region.
 #@ function.copy required the built-in function copy exists
 #^ function.copy book 278 Appendix D, Functions, copy(x1)
+#" function.copy copy(x1) produces a copy of x1 if x1 is a structure; otherwise it produces x1.
 #@ function.cos required the built-in function cos exists
 #^ function.cos book 278 Appendix D, Functions, cos(r1)
+#" function.cos cos(r1) produces the cosine of r1 in radians.
 #@ function.cset required the built-in function cset exists
 #^ function.cset book 278 Appendix D, Functions, cset(x)
+#" function.cset cset(x) produces a cset resulting from converting x, but fails if the conversion is not possible.
 #@ function.delay required the built-in function delay exists
 #^ function.delay book 278 Appendix D, Functions, delay(i)
+#" function.delay delay() delays program execution i milliseconds.
 #@ function.delete required the built-in function delete exists
 #^ function.delete book 279 Appendix D, Functions, delete(X, x)
+#" function.delete If X is a set, delete(X, x) deletes x from X.
 #@ function.detab required the built-in function detab exists
 #^ function.detab book 279 Appendix D, Functions, detab(s1, i1, i2, ..., in)
+#" function.detab detab(s1, i1, i2, ..., in) produces a string based on s1 in which each tab character is replaced by one or more blanks.
 #@ function.display required the built-in function display exists
 #^ function.display book 279 Appendix D, Functions, display(i, f)
+#" function.display display(i, f) writes the image of the current co-expression and the values of the local variables in the current procedure call.
 #@ function.dtor required the built-in function dtor exists
 #^ function.dtor book 279 Appendix D, Functions, dtor(r1)
+#" function.dtor dtor(r1) produces the radian equivalent of r1 given in degrees.
 #@ function.entab required the built-in function entab exists
 #^ function.entab book 280 Appendix D, Functions, entab(s1, i1, i2, ..., in)
+#" function.entab entab(s1, i1, i2, ..., in) produces a string based on s1 in which runs of blanks are replaced by tabs.
 #@ function.errorclear required the built-in function errorclear exists
 #^ function.errorclear book 280 Appendix D, Functions, errorclear()
+#" function.errorclear errorclear() clears the indications of the last error.
 #@ function.exit required the built-in function exit exists
 #^ function.exit book 280 Appendix D, Functions, exit(i)
+#" function.exit exit(i) terminates program execution with exit status i.
 #@ function.exp required the built-in function exp exists
 #^ function.exp book 280 Appendix D, Functions, exp(r1)
+#" function.exp exp(r1) produces e raised to the power r1.
 #@ function.find required the built-in function find exists
 #^ function.find book 280 Appendix D, Functions, find(s1, s2, i1, i2)
+#" function.find find(s1, s2, i1, i2) generates the sequence of integer positions in s2 at which s1 occurs as a substring in s2[i1:i2], but fails if there is no such position.
 #@ function.flush required the built-in function flush exists
 #^ function.flush book 281 Appendix D, Functions, flush(f)
+#" function.flush flush() flushes any accumulated output for file f.
 #@ function.function required the built-in function function exists
 #^ function.function book 281 Appendix D, Functions, function()
+#" function.function function() generates the names of the Icon (built-in) functions.
 #@ function.get required the built-in function get exists
 #^ function.get book 281 Appendix D, Functions, get(L)
+#" function.get get(L) produces the leftmost element of L and removes it from L, but fails if L is empty.
 #@ function.getch optional the built-in function getch exists
 #^ function.getch book 281 Appendix D, Functions, getch()
+#" function.getch getch() waits until a character has been entered from the keyboard and then produces the corresponding one-character string.
 #^ function.getch book 325 Appendix H, Language Features, Keyboard Functions
 #" function.getch Not all platforms support these keyboard functions.
 #@ function.getche optional the built-in function getche exists
 #^ function.getche book 281 Appendix D, Functions, getche()
+#" function.getche getche() waits until a character has been entered from the keyboard and then produces the corresponding one-character string.
 #^ function.getche book 325 Appendix H, Language Features, Keyboard Functions
 #" function.getche Not all platforms support these keyboard functions.
 #@ function.getenv optional the built-in function getenv exists
 #^ function.getenv book 282 Appendix D, Functions, getenv(s1)
+#" function.getenv getenv(s1) produces the value of the environment variable s1, but fails if s1 is not set.
 #^ function.getenv book 325 Appendix H, Language Features, Environment Variables
 #" function.getenv If environment variables are not supported, getenv( ) fails.
 #@ function.iand required the built-in function iand exists
 #^ function.iand book 282 Appendix D, Functions, iand(i1, i2)
+#" function.iand iand(i1, i2) produces an integer consisting of the bitwise and of i1 and i2.
 #@ function.icom required the built-in function icom exists
 #^ function.icom book 282 Appendix D, Functions, icom(i1)
+#" function.icom icom(i1) produces the bitwise complement of i1.
 #@ function.image required the built-in function image exists
 #^ function.image book 282 Appendix D, Functions, image(x)
+#" function.image image(x) produces the string image for x.
 #@ function.insert required the built-in function insert exists
 #^ function.insert book 282 Appendix D, Functions, insert(X, x1, x2)
+#" function.insert If X is a table, insert(X, x1, x2) inserts key x1 with value x2 into X.
 #@ function.integer required the built-in function integer exists
 #^ function.integer book 282 Appendix D, Functions, integer(x)
+#" function.integer integer(x) produces the integer resulting from converting x, but fails if the conversion is not possible.
 #@ function.ior required the built-in function ior exists
 #^ function.ior book 283 Appendix D, Functions, ior(i1, i2)
+#" function.ior ior(i1, i2) produces the bitwise inclusive or of i1 and i2.
 #@ function.ishift required the built-in function ishift exists
 #^ function.ishift book 283 Appendix D, Functions, ishift(i1, i2)
+#" function.ishift ishift(i1, i2) produces the result of shifting the bits in i1 by i2 positions.
 #@ function.ixor required the built-in function ixor exists
 #^ function.ixor book 283 Appendix D, Functions, ixor(i1, i2)
+#" function.ixor ixor(i1, i2) produces the bitwise exclusive or of i1 and i2.
 #@ function.kbhit optional the built-in function kbhit exists
 #^ function.kbhit book 283 Appendix D, Functions, kbhit()
+#" function.kbhit kbhit() succeeds if a character is available for getch() or getche() but fails otherwise.
 #^ function.kbhit book 325 Appendix H, Language Features, Keyboard Functions
 #" function.kbhit Not all platforms support these keyboard functions.
 #@ function.key required the built-in function key exists
 #^ function.key book 283 Appendix D, Functions, key(T)
+#" function.key key(T) generates the keys in table T.
 #@ function.left required the built-in function left exists
 #^ function.left book 283 Appendix D, Functions, left(s1, i, s2)
+#" function.left left(s1, i, s2) produces a string of size i in which s1 is positioned at the left, with s2 used for padding at the right as necessary.
 #@ function.list required the built-in function list exists
 #^ function.list book 284 Appendix D, Functions, list(i, x)
+#" function.list list(i, x) produces a list of size i in which each value is x.
 #@ function.loadfunc optional the built-in function loadfunc exists
 #^ function.loadfunc book 284 Appendix D, Functions, loadfunc(s1, s2)
+#" function.loadfunc loadfunc(s1, s2) loads the function named s2 from the library file s1 and produces a procedure for it.
 #^ function.loadfunc book 326 Appendix H, Language Features, Dynamic Loading
 #" function.loadfunc If dynamic loading is not supported, loadfunc() is not defined.
 #@ function.log required the built-in function log exists
 #^ function.log book 284 Appendix D, Functions, log(r1, r2)
+#" function.log log(r1, r2) produces the logarithm of r1 to the base r2.
 #@ function.many required the built-in function many exists
 #^ function.many book 284 Appendix D, Functions, many(c, s, i1, i2)
+#" function.many many(c, s, i1, i2) succeeds and produces the position in s after the longest initial sequence of characters in c within s[i1:i2].
 #@ function.map required the built-in function map exists
 #^ function.map book 285 Appendix D, Functions, map(s1, s2, s3)
+#" function.map map(s1, s2, s3) produces a string of size *s1 obtained by mapping characters of s1 that occur in s2 into corresponding characters in s3.
 #@ function.match required the built-in function match exists
 #^ function.match book 285 Appendix D, Functions, match(s1, s2, i1, i2)
+#" function.match match(s1, s2, i1, i2) produces the position beyond the initial substring of s2[i1:i2], if any, that is equal to s1; otherwise it fails.
 #@ function.member required the built-in function member exists
 #^ function.member book 285 Appendix D, Functions, member(X, x)
+#" function.member If X is a set, member(X, x) succeeds if x is a member of X but fails otherwise.
 #@ function.move required the built-in function move exists
 #^ function.move book 285 Appendix D, Functions, move(i)
+#" function.move move(i) produces &subject[&pos:&pos + i] and assigns &pos + i to &pos, but fails if i is out of range.
 #@ function.name required the built-in function name exists
 #^ function.name book 286 Appendix D, Functions, name(v)
+#" function.name name(v) produces the name of the variable v.
 #@ function.numeric required the built-in function numeric exists
 #^ function.numeric book 286 Appendix D, Functions, numeric(x)
+#" function.numeric numeric(x) produces an integer or real number resulting from converting x, but fails if the conversion is not possible.
 #@ function.open required the built-in function open exists
 #^ function.open book 286 Appendix D, Functions, open(s1, s2)
+#" function.open open(s1, s2) produces a file resulting from opening s1 according to options given in s2, but fails if the file cannot be opened.
 #@ function.ord required the built-in function ord exists
 #^ function.ord book 287 Appendix D, Functions, ord(s)
+#" function.ord ord(s) produces an integer (ordinal) between 0 and 255 that is the character code for the one-character string s.
 #@ function.pop required the built-in function pop exists
 #^ function.pop book 287 Appendix D, Functions, pop(L)
+#" function.pop pop(L) produces the leftmost element of L and removes it from L, but fails if L is empty.
 #@ function.pos required the built-in function pos exists
 #^ function.pos book 287 Appendix D, Functions, pos(i1)
+#" function.pos pos(i1) produces &pos if i1 or its positive equivalent is equal to &pos, but fails otherwise.
 #@ function.proc required the built-in function proc exists
 #^ function.proc book 287 Appendix D, Functions, proc(s, i)
+#" function.proc proc(s, i) produces the procedure, function, or operator corresponding to s, but fails if s is not the name of one.
 #@ function.pull required the built-in function pull exists
 #^ function.pull book 288 Appendix D, Functions, pull(L)
+#" function.pull pull(L) produces the rightmost element of L and removes it from L, but fails if L is empty.
 #@ function.push required the built-in function push exists
 #^ function.push book 288 Appendix D, Functions, push(L, x1, x2, ..., xn)
+#" function.push push(L, x1, x2, ..., xn) pushes x1, x2, ..., onto the left end of L.
 #@ function.put required the built-in function put exists
 #^ function.put book 288 Appendix D, Functions, put(L, x1, x2, ..., xn)
+#" function.put put(L, x1, x2, ..., xn) puts x1, x2, ..., xn onto the right end of L.
 #@ function.read required the built-in function read exists
 #^ function.read book 288 Appendix D, Functions, read(f)
+#" function.read read(f) produces the next line from f but fails on an end of file.
 #@ function.reads required the built-in function reads exists
 #^ function.reads book 289 Appendix D, Functions, reads(f, i)
+#" function.reads reads(f, i) produces a string consisting of the next i characters from f, or the remaining characters of f if fewer remain, but fails on an end of file.
 #@ function.real required the built-in function real exists
 #^ function.real book 289 Appendix D, Functions, real(x)
+#" function.real real(x) produces a real number resulting from converting x, but fails if the conversion is not possible.
 #@ function.remove required the built-in function remove exists
 #^ function.remove book 289 Appendix D, Functions, remove(s)
+#" function.remove remove(s) removes (deletes) the file named s, but fails if s cannot be removed.
 #@ function.rename required the built-in function rename exists
 #^ function.rename book 289 Appendix D, Functions, rename(s1, s2)
+#" function.rename rename(s1, s2) renames the file named s1 to be s2, but fails if the renaming cannot be done.
 #@ function.repl required the built-in function repl exists
 #^ function.repl book 289 Appendix D, Functions, repl(s1, i)
+#" function.repl repl(s1, i) produces a string consisting of i concatenations of s1.
 #@ function.reverse required the built-in function reverse exists
 #^ function.reverse book 290 Appendix D, Functions, reverse(s1)
+#" function.reverse reverse(s1) produces a string consisting of the reversal of s1.
 #@ function.right required the built-in function right exists
 #^ function.right book 290 Appendix D, Functions, right(s1, i, s2)
+#" function.right right(s1, i, s2) produces a string of size i in which s1 is positioned at the right, with s2 used for padding at the left as necessary.
 #@ function.rtod required the built-in function rtod exists
 #^ function.rtod book 290 Appendix D, Functions, rtod(r1)
+#" function.rtod rtod(r1) produces the degree equivalent of r1 given in radians.
 #@ function.seek required the built-in function seek exists
 #^ function.seek book 290 Appendix D, Functions, seek(f, i)
+#" function.seek seek(f, i) seeks to position i in f but fails if the seek cannot be performed.
 #@ function.seq required the built-in function seq exists
 #^ function.seq book 291 Appendix D, Functions, seq(i1, i2)
+#" function.seq seq(i1, i2) generates an endless sequence of integers starting at i1 with increments of i2.
 #@ function.serial required the built-in function serial exists
 #^ function.serial book 291 Appendix D, Functions, serial(x)
+#" function.serial serial(x) produces the serial number of x if it is a type that has one but fails otherwise.
 #@ function.set required the built-in function set exists
 #^ function.set book 291 Appendix D, Functions, set(L)
+#" function.set set(L) produces a set whose members are the distinct values in the list L.
 #@ function.sin required the built-in function sin exists
 #^ function.sin book 291 Appendix D, Functions, sin(r1)
+#" function.sin sin(r1) produces the sine of r1 given in radians.
 #@ function.sort required the built-in function sort exists
 #^ function.sort book 291 Appendix D, Functions, sort(X, i)
+#" function.sort sort(X, i) produces a list containing values from x.
 #@ function.sortf required the built-in function sortf exists
 #^ function.sortf book 292 Appendix D, Functions, sortf(X, i)
+#" function.sortf sortf(X, i) produces a sorted list of the values from the record, list, or set X.
 #@ function.sqrt required the built-in function sqrt exists
 #^ function.sqrt book 292 Appendix D, Functions, sqrt(r1)
+#" function.sqrt sqrt(r1) produces the square root of r1.
 #@ function.stop required the built-in function stop exists
 #^ function.stop book 292 Appendix D, Functions, stop(x1, x2, ..., xn)
+#" function.stop stop(x1, x2, ..., xn) terminates program execution with an error exit status after writing strings x1, x2, ..., xn.
 #@ function.string required the built-in function string exists
 #^ function.string book 293 Appendix D, Functions, string(x)
+#" function.string string(x) produces a string resulting from converting x, but fails if the conversion is not possible.
 #@ function.system optional the built-in function system exists
 #^ function.system book 293 Appendix D, Functions, system(s)
+#" function.system system(s) calls the C library function system to execute s and produces the resulting integer exit status.
 #^ function.system book 325 Appendix H, Language Features, Executing Commands
 #" function.system The system() function is supported on most, but not all, implementations of Icon that run in command-line environments.
 #@ function.tab required the built-in function tab exists
 #^ function.tab book 293 Appendix D, Functions, tab(i)
+#" function.tab tab(i) produces &subject[&pos:i] and assigns i to &pos, but fails if i is out of range.
 #@ function.table required the built-in function table exists
 #^ function.table book 293 Appendix D, Functions, table(x)
+#" function.table table(x) produces a table with a default value x.
 #@ function.tan required the built-in function tan exists
 #^ function.tan book 293 Appendix D, Functions, tan(r1)
+#" function.tan tan(r1) produces the tangent of r1 given in radians.
 #@ function.trim required the built-in function trim exists
 #^ function.trim book 293 Appendix D, Functions, trim(s1, c)
+#" function.trim trim(s1, c) produces a string consisting of the characters of s1 up to the trailing characters contained in c.
 #@ function.type required the built-in function type exists
 #^ function.type book 294 Appendix D, Functions, type(x)
+#" function.type type(x) produces a string corresponding to the type of x.
 #@ function.upto required the built-in function upto exists
 #^ function.upto book 294 Appendix D, Functions, upto(c, s, i1, i2)
+#" function.upto upto(c, s, i1, i2) generates the sequence of integer positions in s preceding a character of c in s[i1:i2].
 #@ function.variable required the built-in function variable exists
 #^ function.variable book 294 Appendix D, Functions, variable(s)
+#" function.variable Produces the variable for the identifier or keyword named s, but it fails if there is no such variable.
 #@ function.where required the built-in function where exists
 #^ function.where book 294 Appendix D, Functions, where(f)
+#" function.where where(f) produces the current byte position in f.
 #@ function.write required the built-in function write exists
 #^ function.write book 295 Appendix D, Functions, write(x1, x2, ..., xn)
+#" function.write write(x1, x2, ..., xn) writes strings x1, x2, ..., xn with a line termination sequence added at the end or when switching files.
 #@ function.writes required the built-in function writes exists
 #^ function.writes book 295 Appendix D, Functions, writes(x1, x2, ..., xn)
+#" function.writes writes(x1, x2, ..., xn) writes strings x1, x2, ..., xn without a line termination sequence added at the end.
 #
 
 procedure main()

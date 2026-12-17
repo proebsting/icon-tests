@@ -3,6 +3,7 @@
 #
 #@ keyword.time required the keyword &time exists
 #^ keyword.time book 311 Appendix D, Keywords, &time
+#" keyword.time The value of &time is the number of milliseconds of CPU time since the beginning of program execution.
 #= compile-fail fail
 
 procedure main()

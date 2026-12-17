@@ -3,6 +3,7 @@
 #
 #@ keyword.version required the keyword &version exists
 #^ keyword.version book 311 Appendix D, Keywords, &version
+#" keyword.version The value of &version is a string identifying the version of Icon.
 #= compile-fail fail
 
 procedure main()

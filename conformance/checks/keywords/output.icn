@@ -3,6 +3,7 @@
 #
 #@ keyword.output required the keyword &output exists
 #^ keyword.output book 309 Appendix D, Keywords, &output
+#" keyword.output The value of &output is the standard output file.
 #= compile-fail fail
 
 procedure main()

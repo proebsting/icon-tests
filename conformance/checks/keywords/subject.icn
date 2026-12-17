@@ -3,6 +3,7 @@
 #
 #@ keyword.subject required the keyword &subject exists
 #^ keyword.subject book 310 Appendix D, Keywords, &subject
+#" keyword.subject The value of &subject is the string being scanned.
 #= compile-fail fail
 
 procedure main()

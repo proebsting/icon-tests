@@ -3,6 +3,7 @@
 #
 #@ keyword.errorvalue required the keyword &errorvalue exists
 #^ keyword.errorvalue book 308 Appendix D, Keywords, &errorvalue
+#" keyword.errorvalue The value of &errorvalue is the value that caused the last error converted to failure.
 #= compile-fail fail
 
 procedure main()

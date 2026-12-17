@@ -3,6 +3,7 @@
 #
 #@ keyword.error required the keyword &error exists
 #^ keyword.error book 307 Appendix D, Keywords, &error
+#" keyword.error If the value of &error is nonzero, a run-time error is converted to expression failure and &error is decremented.
 #= compile-fail fail
 
 procedure main()

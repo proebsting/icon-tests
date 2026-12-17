@@ -3,6 +3,7 @@
 #
 #@ keyword.date required the keyword &date exists
 #^ keyword.date book 307 Appendix D, Keywords, &date
+#" keyword.date The value of &date is the current date, as in "1996/10/15".
 #= compile-fail fail
 
 procedure main()

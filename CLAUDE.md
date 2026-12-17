@@ -19,6 +19,8 @@ it.  In short:
   `conformance/run icont` before committing.  Update the counts in
   `README.md` and the table in `conformance/README.md`.
 
-The book is public: https://www2.cs.arizona.edu/icon/ftp/doc/lb1up.pdf.
-Page numbers in citations are the printed ones (in that PDF, the
-printed page is the PDF page minus 22).
+The books are public: https://www2.cs.arizona.edu/icon/ftp/doc/lb1up.pdf
+and, for graphics, https://www2.cs.arizona.edu/icon/ftp/doc/gb1up.pdf.
+Page numbers in citations are the printed ones: the PDF page minus 22
+in the book, minus 24 in the graphics book.  The graphics book's PDF is
+a scan with poor OCR text; quote it from the page image, not the text.

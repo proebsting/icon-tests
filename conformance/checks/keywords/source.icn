@@ -3,6 +3,7 @@
 #
 #@ keyword.source required the keyword &source exists
 #^ keyword.source book 310 Appendix D, Keywords, &source
+#" keyword.source The value of &source is the co-expression for the activator of the current co-expression.
 #= compile-fail fail
 
 procedure main()

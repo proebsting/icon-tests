@@ -3,6 +3,7 @@
 #
 #@ keyword.allocated required the keyword &allocated exists
 #^ keyword.allocated book 306 Appendix D, Keywords, &allocated
+#" keyword.allocated &allocated generates the total amount of space, in bytes, allocated since the beginning of program execution.
 #= compile-fail fail
 
 procedure main()

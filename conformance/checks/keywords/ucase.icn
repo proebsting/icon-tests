@@ -3,6 +3,7 @@
 #
 #@ keyword.ucase required the keyword &ucase exists
 #^ keyword.ucase book 311 Appendix D, Keywords, &ucase
+#" keyword.ucase The value of &ucase is a cset consisting of the 26 uppercase letters.
 #= compile-fail fail
 
 procedure main()

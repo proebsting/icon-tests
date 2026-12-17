@@ -3,6 +3,7 @@
 #
 #@ keyword.input required the keyword &input exists
 #^ keyword.input book 308 Appendix D, Keywords, &input
+#" keyword.input The value of &input is the standard input file.
 #= compile-fail fail
 
 procedure main()

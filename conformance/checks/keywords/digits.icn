@@ -3,6 +3,7 @@
 #
 #@ keyword.digits required the keyword &digits exists
 #^ keyword.digits book 307 Appendix D, Keywords, &digits
+#" keyword.digits The value of &digits is a cset containing the ten digits.
 #= compile-fail fail
 
 procedure main()

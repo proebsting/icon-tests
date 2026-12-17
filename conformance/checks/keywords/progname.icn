@@ -3,6 +3,7 @@
 #
 #@ keyword.progname required the keyword &progname exists
 #^ keyword.progname book 310 Appendix D, Keywords, &progname
+#" keyword.progname The value of &progname is the file name of the executing program.
 #= compile-fail fail
 
 procedure main()

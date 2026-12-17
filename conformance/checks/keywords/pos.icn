@@ -3,6 +3,7 @@
 #
 #@ keyword.pos required the keyword &pos exists
 #^ keyword.pos book 310 Appendix D, Keywords, &pos
+#" keyword.pos The value of &pos is the position of scanning in &subject.
 #= compile-fail fail
 
 procedure main()

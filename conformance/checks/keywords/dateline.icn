@@ -3,6 +3,7 @@
 #
 #@ keyword.dateline required the keyword &dateline exists
 #^ keyword.dateline book 307 Appendix D, Keywords, &dateline
+#" keyword.dateline The value of &dateline is the current date and time of day, as in "Tuesday, October 15, 1996 7:21 p.m.".
 #= compile-fail fail
 
 procedure main()

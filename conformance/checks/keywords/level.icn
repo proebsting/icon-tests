@@ -3,6 +3,7 @@
 #
 #@ keyword.level required the keyword &level exists
 #^ keyword.level book 309 Appendix D, Keywords, &level
+#" keyword.level The value of &level is the level of the current procedure call.
 #= compile-fail fail
 
 procedure main()

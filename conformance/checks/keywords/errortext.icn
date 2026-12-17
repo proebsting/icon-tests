@@ -3,6 +3,7 @@
 #
 #@ keyword.errortext required the keyword &errortext exists
 #^ keyword.errortext book 308 Appendix D, Keywords, &errortext
+#" keyword.errortext The value of &errortext is the error message corresponding to the last error converted to failure.
 #= compile-fail fail
 
 procedure main()

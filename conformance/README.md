@@ -192,14 +192,20 @@ of a result has only the result.  So:
    - `sensible`: the passages that the plain reading rests on.  The
      description or comments say that the documents do not settle it,
      and what `icont` does instead.
-2. **A citation of a document quotes it** (`#"`), except one that only
-   names the entry of a feature whose existence is checked, as in
-   `functions.icn` and `keywords/`.  Quote the document's own words,
+2. **A citation of a document quotes it** (`#"`), even a check that
+   only looks for a feature: it quotes the feature's entry, whose first
+   sentence says what the feature is.  Quote the document's own words,
    without leaving anything out of the middle: quote the whole passage
-   instead.  The only liberties are ASCII for the book's typography
-   (`...` for an ellipsis, `-` for a minus sign, `*` for its asterisk,
-   straight quotes) and `opt` for the grammar's subscript.  Check that
-   the words are on the page cited.
+   instead.  Quote a misprint as printed (the book's `&regions` entry
+   begins "&region generates").  The only liberties are ASCII for the
+   books' typography (`...` for an ellipsis, `-` for a minus sign, `*`
+   for the book's asterisk, `pi` for its pi, straight quotes) and `opt`
+   for the grammar's subscript.  Check that the words are on the page
+   cited.  The page is the printed one: in the PDFs of
+   `lib/documents.txt`, the book's is the PDF's page less 22, and the
+   graphics book's is the PDF's page less 24.  The graphics book's PDF
+   is a scan whose text is unreliable; read the page itself.  A citation
+   of `iconsrc` quotes the source's own comment, where it has one.
 3. **The description says what is checked and what is expected**, in
    terms that need no other file: `*[()] is 1`, not `empty lists`.
 4. **The comments at the top of the file say why**: the rule, where it
@@ -215,9 +221,8 @@ of a result has only the result.  So:
 `conformance/lint` checks what can be checked mechanically: that every
 check is declared once in the suite with a known class, that it cites
 a known document with a page, that every citation of the book, the
-graphics book or the release notes has a quotation (it lists the
-existence checks that lack one as warnings), and that no line refers to
-an undeclared check.  Run it before committing a check.  It cannot
+graphics book or the release notes has a quotation, and that no line
+refers to an undeclared check.  Run it before committing a check.  It cannot
 check that a quotation is exact or on its page; that is for whoever
 writes the check, with the document open.
 

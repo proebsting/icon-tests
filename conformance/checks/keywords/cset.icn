@@ -3,6 +3,7 @@
 #
 #@ keyword.cset required the keyword &cset exists
 #^ keyword.cset book 306 Appendix D, Keywords, &cset
+#" keyword.cset The value of &cset is a cset consisting of all 256 characters.
 #= compile-fail fail
 
 procedure main()

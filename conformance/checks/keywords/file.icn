@@ -3,6 +3,7 @@
 #
 #@ keyword.file required the keyword &file exists
 #^ keyword.file book 308 Appendix D, Keywords, &file
+#" keyword.file The value of &file is the name of the file from which the current program line was compiled.
 #= compile-fail fail
 
 procedure main()

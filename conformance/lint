@@ -5,8 +5,7 @@
 #
 #  With no checks named, it reads every .icn file under
 #  conformance/checks.  It writes one line for each problem, and exits
-#  with status 1 if there are errors.  Warnings (an existence check that
-#  cites without quoting) do not change the status.
+#  with status 1 if there are any.
 #
 #  It cannot tell whether a quotation is exact or on the page it cites.
 
@@ -18,7 +17,6 @@ fi
 
 awk '
 function err(s) { print FILENAME ":" FNR ": error: " s; nerr++ }
-function warn(where, s) { print where ": warning: " s; nwarn++ }
 # a citation without its quotation, when the next line is not one
 function endcite() {
     if (open != "" && quoted == 0)
@@ -66,8 +64,8 @@ END {
     endcite()
     for (id in where) {
         if (cites[id] == 0) { print where[id] ": error: " id ": cites no document"; nerr++ }
-        if (id in unquoted) warn(where[id], id ": cites without quoting, at" unquoted[id])
+        if (id in unquoted) { print where[id] ": error: " id ": cites without quoting, at" unquoted[id]; nerr++ }
     }
-    printf "%d checks, %d errors, %d warnings\n", length(where), nerr, nwarn
+    printf "%d checks, %d errors\n", length(where), nerr
     exit nerr > 0
 }' "$here/lib/documents.txt" "$@"

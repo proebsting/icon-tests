@@ -3,6 +3,7 @@
 #
 #@ keyword.null required the keyword &null exists
 #^ keyword.null book 309 Appendix D, Keywords, &null
+#" keyword.null The value of &null is the null value.
 #= compile-fail fail
 
 procedure main()

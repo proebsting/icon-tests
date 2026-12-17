@@ -3,6 +3,7 @@
 #
 #@ keyword.errornumber required the keyword &errornumber exists
 #^ keyword.errornumber book 307 Appendix D, Keywords, &errornumber
+#" keyword.errornumber The value of &errornumber is the number of the last error converted to failure.
 #= compile-fail fail
 
 procedure main()

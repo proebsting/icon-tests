@@ -3,6 +3,7 @@
 #
 #@ keyword.random required the keyword &random exists
 #^ keyword.random book 310 Appendix D, Keywords, &random
+#" keyword.random The value of &random is the seed for the pseudorandom sequence.
 #= compile-fail fail
 
 procedure main()

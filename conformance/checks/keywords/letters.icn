@@ -3,6 +3,7 @@
 #
 #@ keyword.letters required the keyword &letters exists
 #^ keyword.letters book 309 Appendix D, Keywords, &letters
+#" keyword.letters The value of &letters is a cset consisting of the 52 upper- and lowercase letters.
 #= compile-fail fail
 
 procedure main()

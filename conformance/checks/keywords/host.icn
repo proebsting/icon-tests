@@ -3,6 +3,7 @@
 #
 #@ keyword.host required the keyword &host exists
 #^ keyword.host book 308 Appendix D, Keywords, &host
+#" keyword.host The value of &host is a string that identifies the host system on which Icon is running.
 #= compile-fail fail
 
 procedure main()

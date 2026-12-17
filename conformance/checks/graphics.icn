@@ -3,197 +3,248 @@
 #  Graphics is optional; these are only looked for, not called, since a
 #  check cannot assume a display.  The list is Icon 9's built-in
 #  graphics functions for X, less those only for Microsoft Windows.
+#  Each cites its entry in the graphics book's Appendix E, but for
+#  QueryPointer, which Icon has and the book does not describe: it cites
+#  Icon's sources.
 #
 #@ graphics.Active optional the built-in graphics function Active exists
-#^ graphics.Active gbook - the built-in graphics functions
+#^ graphics.Active gbook 388 Appendix E, Procedures, Active()
+#" graphics.Active Active() returns a window that has one or more events pending, waiting if necessary.
 #^ graphics.Active book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Active Not all platforms support Icon's graphic facilities.
 #@ graphics.Alert optional the built-in graphics function Alert exists
-#^ graphics.Alert gbook - the built-in graphics functions
+#^ graphics.Alert gbook 388 Appendix E, Procedures, Alert()
+#" graphics.Alert Alert() produces a beep or other signal to attract attention.
 #^ graphics.Alert book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Alert Not all platforms support Icon's graphic facilities.
 #@ graphics.Bg optional the built-in graphics function Bg exists
-#^ graphics.Bg gbook - the built-in graphics functions
+#^ graphics.Bg gbook 388 Appendix E, Procedures, Bg()
+#" graphics.Bg Bg() returns the background color.
 #^ graphics.Bg book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Bg Not all platforms support Icon's graphic facilities.
 #@ graphics.Clip optional the built-in graphics function Clip exists
-#^ graphics.Clip gbook - the built-in graphics functions
+#^ graphics.Clip gbook 388 Appendix E, Procedures, Clip()
+#" graphics.Clip Clip() sets the clipping region to the specified rectangle; subsequent output extending outside its bounds is discarded.
 #^ graphics.Clip book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Clip Not all platforms support Icon's graphic facilities.
 #@ graphics.Clone optional the built-in graphics function Clone exists
-#^ graphics.Clone gbook - the built-in graphics functions
+#^ graphics.Clone gbook 389 Appendix E, Procedures, Clone()
+#" graphics.Clone Clone() produces a new window value that combines the canvas of W1 with a new graphics context.
 #^ graphics.Clone book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Clone Not all platforms support Icon's graphic facilities.
 #@ graphics.Color optional the built-in graphics function Color exists
-#^ graphics.Color gbook - the built-in graphics functions
+#^ graphics.Color gbook 389 Appendix E, Procedures, Color()
+#" graphics.Color Color() returns the setting of mutable color i if k1 is omitted.
 #^ graphics.Color book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Color Not all platforms support Icon's graphic facilities.
 #@ graphics.ColorValue optional the built-in graphics function ColorValue exists
-#^ graphics.ColorValue gbook - the built-in graphics functions
+#^ graphics.ColorValue gbook 390 Appendix E, Procedures, ColorValue()
+#" graphics.ColorValue ColorValue() interprets the color k and returns a string of three comma-separated integer values denoting the color's red, green, and blue components.
 #^ graphics.ColorValue book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.ColorValue Not all platforms support Icon's graphic facilities.
 #@ graphics.CopyArea optional the built-in graphics function CopyArea exists
-#^ graphics.CopyArea gbook - the built-in graphics functions
+#^ graphics.CopyArea gbook 390 Appendix E, Procedures, CopyArea()
+#" graphics.CopyArea CopyArea() copies a rectangular region (x1, y1, w, h) of window W1 to location (x2, y2) on window W2.
 #^ graphics.CopyArea book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.CopyArea Not all platforms support Icon's graphic facilities.
 #@ graphics.Couple optional the built-in graphics function Couple exists
-#^ graphics.Couple gbook - the built-in graphics functions
+#^ graphics.Couple gbook 390 Appendix E, Procedures, Couple()
+#" graphics.Couple Couple() produces a new window value that binds the canvas of W1 with the graphics context of W2.
 #^ graphics.Couple book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Couple Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawArc optional the built-in graphics function DrawArc exists
-#^ graphics.DrawArc gbook - the built-in graphics functions
+#^ graphics.DrawArc gbook 390 Appendix E, Procedures, DrawArc()
+#" graphics.DrawArc DrawArc() draws an arc of the ellipse inscribed in the rectangle specified by (x,y,w,h).
 #^ graphics.DrawArc book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawArc Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawCircle optional the built-in graphics function DrawCircle exists
-#^ graphics.DrawCircle gbook - the built-in graphics functions
+#^ graphics.DrawCircle gbook 390 Appendix E, Procedures, DrawCircle()
+#" graphics.DrawCircle DrawCircle() draws an arc or circle of radius r centered at (x,y).
 #^ graphics.DrawCircle book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawCircle Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawCurve optional the built-in graphics function DrawCurve exists
-#^ graphics.DrawCurve gbook - the built-in graphics functions
+#^ graphics.DrawCurve gbook 391 Appendix E, Procedures, DrawCurve()
+#" graphics.DrawCurve DrawCurve() draws a smooth curve through the points given as arguments.
 #^ graphics.DrawCurve book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawCurve Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawImage optional the built-in graphics function DrawImage exists
-#^ graphics.DrawImage gbook - the built-in graphics functions
+#^ graphics.DrawImage gbook 391 Appendix E, Procedures, DrawImage()
+#" graphics.DrawImage DrawImage() draws an arbitrarily complex figure in a rectangular area at (x,y).
 #^ graphics.DrawImage book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawImage Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawLine optional the built-in graphics function DrawLine exists
-#^ graphics.DrawLine gbook - the built-in graphics functions
+#^ graphics.DrawLine gbook 391 Appendix E, Procedures, DrawLine()
+#" graphics.DrawLine DrawLine() draws line segments connecting a list of points in succession.
 #^ graphics.DrawLine book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawLine Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawPoint optional the built-in graphics function DrawPoint exists
-#^ graphics.DrawPoint gbook - the built-in graphics functions
+#^ graphics.DrawPoint gbook 391 Appendix E, Procedures, DrawPoint()
+#" graphics.DrawPoint DrawPoint() draws a point at each coordinate location given.
 #^ graphics.DrawPoint book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawPoint Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawPolygon optional the built-in graphics function DrawPolygon exists
-#^ graphics.DrawPolygon gbook - the built-in graphics functions
+#^ graphics.DrawPolygon gbook 391 Appendix E, Procedures, DrawPolygon()
+#" graphics.DrawPolygon DrawPolygon() draws the outline of a polygon formed by connecting the given points in order, with x1,y1 following xn,yn.
 #^ graphics.DrawPolygon book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawPolygon Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawRectangle optional the built-in graphics function DrawRectangle exists
-#^ graphics.DrawRectangle gbook - the built-in graphics functions
+#^ graphics.DrawRectangle gbook 391 Appendix E, Procedures, DrawRectangle()
+#" graphics.DrawRectangle DrawRectangle() draws the outline of the rectangle with corners at (x,y) and (x+w,y+h).
 #^ graphics.DrawRectangle book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawRectangle Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawSegment optional the built-in graphics function DrawSegment exists
-#^ graphics.DrawSegment gbook - the built-in graphics functions
+#^ graphics.DrawSegment gbook 392 Appendix E, Procedures, DrawSegment()
+#" graphics.DrawSegment DrawSegment() draws a line between two points.
 #^ graphics.DrawSegment book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawSegment Not all platforms support Icon's graphic facilities.
 #@ graphics.DrawString optional the built-in graphics function DrawString exists
-#^ graphics.DrawString gbook - the built-in graphics functions
+#^ graphics.DrawString gbook 392 Appendix E, Procedures, DrawString()
+#" graphics.DrawString DrawString() draws a string of characters without altering the location of the text cursor.
 #^ graphics.DrawString book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.DrawString Not all platforms support Icon's graphic facilities.
 #@ graphics.EraseArea optional the built-in graphics function EraseArea exists
-#^ graphics.EraseArea gbook - the built-in graphics functions
+#^ graphics.EraseArea gbook 392 Appendix E, Procedures, EraseArea()
+#" graphics.EraseArea EraseArea() fills a rectangular area with the background color.
 #^ graphics.EraseArea book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.EraseArea Not all platforms support Icon's graphic facilities.
 #@ graphics.Event optional the built-in graphics function Event exists
-#^ graphics.Event gbook - the built-in graphics functions
+#^ graphics.Event gbook 393 Appendix E, Procedures, Event()
+#" graphics.Event Event() returns the next event from a window, waiting if necessary.
 #^ graphics.Event book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Event Not all platforms support Icon's graphic facilities.
 #@ graphics.Fg optional the built-in graphics function Fg exists
-#^ graphics.Fg gbook - the built-in graphics functions
+#^ graphics.Fg gbook 393 Appendix E, Procedures, Fg()
+#" graphics.Fg Fg() returns the foreground color.
 #^ graphics.Fg book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Fg Not all platforms support Icon's graphic facilities.
 #@ graphics.FillArc optional the built-in graphics function FillArc exists
-#^ graphics.FillArc gbook - the built-in graphics functions
+#^ graphics.FillArc gbook 393 Appendix E, Procedures, FillArc()
+#" graphics.FillArc FillArc() draws a filled arc of the ellipse inscribed in the rectangle specified by (x, y, w, h).
 #^ graphics.FillArc book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.FillArc Not all platforms support Icon's graphic facilities.
 #@ graphics.FillCircle optional the built-in graphics function FillCircle exists
-#^ graphics.FillCircle gbook - the built-in graphics functions
+#^ graphics.FillCircle gbook 393 Appendix E, Procedures, FillCircle()
+#" graphics.FillCircle FillCircle() draws a filled arc or circle of radius r centered at (x,y).
 #^ graphics.FillCircle book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.FillCircle Not all platforms support Icon's graphic facilities.
 #@ graphics.FillPolygon optional the built-in graphics function FillPolygon exists
-#^ graphics.FillPolygon gbook - the built-in graphics functions
+#^ graphics.FillPolygon gbook 393 Appendix E, Procedures, FillPolygon()
+#" graphics.FillPolygon FillPolygon() draws and fills the polygon formed by connecting the given points in order, with x1,y1 following xn,yn.
 #^ graphics.FillPolygon book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.FillPolygon Not all platforms support Icon's graphic facilities.
 #@ graphics.FillRectangle optional the built-in graphics function FillRectangle exists
-#^ graphics.FillRectangle gbook - the built-in graphics functions
+#^ graphics.FillRectangle gbook 394 Appendix E, Procedures, FillRectangle()
+#" graphics.FillRectangle FillRectangle() draws a filled rectangle.
 #^ graphics.FillRectangle book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.FillRectangle Not all platforms support Icon's graphic facilities.
 #@ graphics.Font optional the built-in graphics function Font exists
-#^ graphics.Font gbook - the built-in graphics functions
+#^ graphics.Font gbook 394 Appendix E, Procedures, Font()
+#" graphics.Font Font() returns the text font.
 #^ graphics.Font book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Font Not all platforms support Icon's graphic facilities.
 #@ graphics.FreeColor optional the built-in graphics function FreeColor exists
-#^ graphics.FreeColor gbook - the built-in graphics functions
+#^ graphics.FreeColor gbook 394 Appendix E, Procedures, FreeColor()
+#" graphics.FreeColor FreeColor() informs the graphics system that the color k no longer appears in the window.
 #^ graphics.FreeColor book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.FreeColor Not all platforms support Icon's graphic facilities.
 #@ graphics.GotoRC optional the built-in graphics function GotoRC exists
-#^ graphics.GotoRC gbook - the built-in graphics functions
+#^ graphics.GotoRC gbook 394 Appendix E, Procedures, GotoRC()
+#" graphics.GotoRC GotoRC() sets the text cursor position to row i1 and column i2, where the character position in the upper-left corner of the window is 1,1 and calculations are based on the current font attributes.
 #^ graphics.GotoRC book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.GotoRC Not all platforms support Icon's graphic facilities.
 #@ graphics.GotoXY optional the built-in graphics function GotoXY exists
-#^ graphics.GotoXY gbook - the built-in graphics functions
+#^ graphics.GotoXY gbook 395 Appendix E, Procedures, GotoXY()
+#" graphics.GotoXY GotoXY() sets the text cursor position to the specified coordinate position.
 #^ graphics.GotoXY book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.GotoXY Not all platforms support Icon's graphic facilities.
 #@ graphics.Lower optional the built-in graphics function Lower exists
-#^ graphics.Lower gbook - the built-in graphics functions
+#^ graphics.Lower gbook 395 Appendix E, Procedures, Lower()
+#" graphics.Lower Lower() sets a window to be "below" all other windows, causing it to become obscured by windows that overlap it.
 #^ graphics.Lower book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Lower Not all platforms support Icon's graphic facilities.
 #@ graphics.NewColor optional the built-in graphics function NewColor exists
-#^ graphics.NewColor gbook - the built-in graphics functions
+#^ graphics.NewColor gbook 395 Appendix E, Procedures, NewColor()
+#" graphics.NewColor NewColor() allocates a changeable entry in the color map and returns a small negative integer that serves as a handle to this entry.
 #^ graphics.NewColor book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.NewColor Not all platforms support Icon's graphic facilities.
 #@ graphics.PaletteChars optional the built-in graphics function PaletteChars exists
-#^ graphics.PaletteChars gbook - the built-in graphics functions
+#^ graphics.PaletteChars gbook 396 Appendix E, Procedures, PaletteChars()
+#" graphics.PaletteChars PaletteChars() returns the string of characters that index the colors of palette s1.
 #^ graphics.PaletteChars book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.PaletteChars Not all platforms support Icon's graphic facilities.
 #@ graphics.PaletteColor optional the built-in graphics function PaletteColor exists
-#^ graphics.PaletteColor gbook - the built-in graphics functions
+#^ graphics.PaletteColor gbook 396 Appendix E, Procedures, PaletteColor()
+#" graphics.PaletteColor PaletteColor() returns the color indexed by character s2 in palette s1.
 #^ graphics.PaletteColor book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.PaletteColor Not all platforms support Icon's graphic facilities.
 #@ graphics.PaletteKey optional the built-in graphics function PaletteKey exists
-#^ graphics.PaletteKey gbook - the built-in graphics functions
+#^ graphics.PaletteKey gbook 397 Appendix E, Procedures, PaletteKey()
+#" graphics.PaletteKey PaletteKey() returns the character indexing the color of palette s1 that is closest to the color k.
 #^ graphics.PaletteKey book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.PaletteKey Not all platforms support Icon's graphic facilities.
 #@ graphics.Pattern optional the built-in graphics function Pattern exists
-#^ graphics.Pattern gbook - the built-in graphics functions
+#^ graphics.Pattern gbook 397 Appendix E, Procedures, Pattern()
+#" graphics.Pattern Pattern() sets a pattern to be used for drawing when the fill style is set to "masked" or "textured".
 #^ graphics.Pattern book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Pattern Not all platforms support Icon's graphic facilities.
 #@ graphics.Pending optional the built-in graphics function Pending exists
-#^ graphics.Pending gbook - the built-in graphics functions
+#^ graphics.Pending gbook 397 Appendix E, Procedures, Pending()
+#" graphics.Pending Pending() returns the list that holds the pending events of a window.
 #^ graphics.Pending book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Pending Not all platforms support Icon's graphic facilities.
 #@ graphics.Pixel optional the built-in graphics function Pixel exists
-#^ graphics.Pixel gbook - the built-in graphics functions
+#^ graphics.Pixel gbook 397 Appendix E, Procedures, Pixel()
+#" graphics.Pixel Pixel() generates the colors of the pixels in the given rectangle, left to right, top to bottom.
 #^ graphics.Pixel book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Pixel Not all platforms support Icon's graphic facilities.
 #@ graphics.QueryPointer optional the built-in graphics function QueryPointer exists
-#^ graphics.QueryPointer gbook - the built-in graphics functions
+#^ graphics.QueryPointer iconsrc - src/runtime/fwindow.r, QueryPointer (the graphics book does not describe it)
+#" graphics.QueryPointer QueryPointer(w) - produce mouse position
 #^ graphics.QueryPointer book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.QueryPointer Not all platforms support Icon's graphic facilities.
 #@ graphics.Raise optional the built-in graphics function Raise exists
-#^ graphics.Raise gbook - the built-in graphics functions
+#^ graphics.Raise gbook 398 Appendix E, Procedures, Raise()
+#" graphics.Raise Raise() sets a window to be "above" all other windows, so that it is not obscured by any other window.
 #^ graphics.Raise book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Raise Not all platforms support Icon's graphic facilities.
 #@ graphics.ReadImage optional the built-in graphics function ReadImage exists
-#^ graphics.ReadImage gbook - the built-in graphics functions
+#^ graphics.ReadImage gbook 398 Appendix E, Procedures, ReadImage()
+#" graphics.ReadImage ReadImage() loads an image from file s1, placing its upper-left corner at x,y.
 #^ graphics.ReadImage book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.ReadImage Not all platforms support Icon's graphic facilities.
 #@ graphics.TextWidth optional the built-in graphics function TextWidth exists
-#^ graphics.TextWidth gbook - the built-in graphics functions
+#^ graphics.TextWidth gbook 401 Appendix E, Procedures, TextWidth()
+#" graphics.TextWidth TextWidth() returns the width of string s, in pixels, as drawn using the current font.
 #^ graphics.TextWidth book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.TextWidth Not all platforms support Icon's graphic facilities.
 #@ graphics.Uncouple optional the built-in graphics function Uncouple exists
-#^ graphics.Uncouple gbook - the built-in graphics functions
+#^ graphics.Uncouple gbook 405 Appendix E, Procedures, Uncouple()
+#" graphics.Uncouple Uncouple() frees the window W.
 #^ graphics.Uncouple book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.Uncouple Not all platforms support Icon's graphic facilities.
 #@ graphics.WAttrib optional the built-in graphics function WAttrib exists
-#^ graphics.WAttrib gbook - the built-in graphics functions
+#^ graphics.WAttrib gbook 406 Appendix E, Procedures, WAttrib()
+#" graphics.WAttrib WAttrib() sets and generates window attribute values.
 #^ graphics.WAttrib book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.WAttrib Not all platforms support Icon's graphic facilities.
 #@ graphics.WDefault optional the built-in graphics function WDefault exists
-#^ graphics.WDefault gbook - the built-in graphics functions
+#^ graphics.WDefault gbook 406 Appendix E, Procedures, WDefault()
+#" graphics.WDefault WDefault() returns the value of option s2 for the program named s1 as registered with the graphics system.
 #^ graphics.WDefault book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.WDefault Not all platforms support Icon's graphic facilities.
 #@ graphics.WFlush optional the built-in graphics function WFlush exists
-#^ graphics.WFlush gbook - the built-in graphics functions
+#^ graphics.WFlush gbook 407 Appendix E, Procedures, WFlush()
+#" graphics.WFlush WFlush() forces the execution of any window commands that have been buffered internally and not yet executed.
 #^ graphics.WFlush book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.WFlush Not all platforms support Icon's graphic facilities.
 #@ graphics.WSync optional the built-in graphics function WSync exists
-#^ graphics.WSync gbook - the built-in graphics functions
+#^ graphics.WSync gbook 408 Appendix E, Procedures, WSync()
+#" graphics.WSync WSync() synchronizes the program with the graphics server on a client-server graphics system, returning after all pending output has been processed.
 #^ graphics.WSync book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.WSync Not all platforms support Icon's graphic facilities.
 #@ graphics.WriteImage optional the built-in graphics function WriteImage exists
-#^ graphics.WriteImage gbook - the built-in graphics functions
+#^ graphics.WriteImage gbook 408 Appendix E, Procedures, WriteImage()
+#" graphics.WriteImage WriteImage() writes an image of the rectangular area (x,y,w,h) to the file s.
 #^ graphics.WriteImage book 326 Appendix H, Language Features, Graphics Facilities
 #" graphics.WriteImage Not all platforms support Icon's graphic facilities.
 

@@ -1,8 +1,11 @@
 #
 #  The keyword &regions exists: the program that uses it can be built and run.
+#  (The book's entry for &regions begins "&region generates", a misprint;
+#  the quotation keeps it.)
 #
 #@ keyword.regions required the keyword &regions exists
 #^ keyword.regions book 310 Appendix D, Keywords, &regions
+#" keyword.regions &region generates the current sizes of the static, string, and block regions, respectively.
 #= compile-fail fail
 
 procedure main()

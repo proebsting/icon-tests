@@ -3,6 +3,7 @@
 #
 #@ keyword.errout required the keyword &errout exists
 #^ keyword.errout book 308 Appendix D, Keywords, &errout
+#" keyword.errout The value of &errout is the standard error output file.
 #= compile-fail fail
 
 procedure main()

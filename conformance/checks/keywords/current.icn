@@ -3,6 +3,7 @@
 #
 #@ keyword.current required the keyword &current exists
 #^ keyword.current book 307 Appendix D, Keywords, &current
+#" keyword.current The value of &current is the currently active co-expression.
 #= compile-fail fail
 
 procedure main()

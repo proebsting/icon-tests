@@ -3,6 +3,7 @@
 #
 #@ keyword.e required the keyword &e exists
 #^ keyword.e book 307 Appendix D, Keywords, &e
+#" keyword.e The value of &e is the base of the natural logarithms, 2.71828...
 #= compile-fail fail
 
 procedure main()

@@ -3,6 +3,7 @@
 #
 #@ keyword.features required the keyword &features exists
 #^ keyword.features book 308 Appendix D, Keywords, &features
+#" keyword.features The value of &features generates strings identifying the features of the executing version of Icon.
 #= compile-fail fail
 
 procedure main()

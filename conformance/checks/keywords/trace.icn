@@ -3,6 +3,7 @@
 #
 #@ keyword.trace required the keyword &trace exists
 #^ keyword.trace book 311 Appendix D, Keywords, &trace
+#" keyword.trace If the value of &trace is nonzero, a trace message is produced when a co-expression is activated or a procedure is called, returns, suspends, or is resumed.
 #= compile-fail fail
 
 procedure main()

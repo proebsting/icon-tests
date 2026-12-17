@@ -3,6 +3,7 @@
 #
 #@ keyword.dump required the keyword &dump exists
 #^ keyword.dump book 307 Appendix D, Keywords, &dump
+#" keyword.dump If the value of &dump is nonzero when program execution terminates, a dump in the style of display() is provided.
 #= compile-fail fail
 
 procedure main()

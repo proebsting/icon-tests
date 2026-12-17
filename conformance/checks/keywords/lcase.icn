@@ -3,6 +3,7 @@
 #
 #@ keyword.lcase required the keyword &lcase exists
 #^ keyword.lcase book 309 Appendix D, Keywords, &lcase
+#" keyword.lcase The value of &lcase is a cset consisting of the 26 lowercase letters.
 #= compile-fail fail
 
 procedure main()

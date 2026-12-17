@@ -3,6 +3,7 @@
 #
 #@ keyword.storage required the keyword &storage exists
 #^ keyword.storage book 310 Appendix D, Keywords, &storage
+#" keyword.storage &storage generates the current amount of space used in the static, string, and block regions, respectively.
 #= compile-fail fail
 
 procedure main()
