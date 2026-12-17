@@ -8,7 +8,7 @@ without the others:
 | Suite | What it asks | What it gives |
 |---|---|---|
 | [conformance](conformance/README.md) | Does the implementation have the language's features, and do what the book says where implementations tend to differ? | a line of JSON for each of 334 checks, with the passage that requires it |
-| [correctness](correctness/README.md) | Do whole programs write what they write under Icon 9? | `ok` or `FAIL` for each of 192 programs |
+| [correctness](correctness/README.md) | Do whole programs write what they write under Icon 9? | `ok` or `FAIL` for each of 212 programs |
 | [performance](performance/README.md) | How fast do programs run, and how does that compare? | a table of CPU times for 12 programs |
 
 The conformance suite takes its answers from the definition of the
@@ -81,9 +81,16 @@ implementation of Icon in Go.  They are under the MIT licence
 These came from Jcon, the Java implementation of Icon by Gregg Townsend
 and Todd Proebsting, at commit `ef8cd16`, and are under its licence
 ([LICENSE-jcon](LICENSE-jcon)): `correctness/jcon`,
-`correctness/not-run`, `cxtrace`, `traceback`, `tracing` and `var` in
+`correctness/not-run` but for `cfuncs` and `extlvals`, `cxtrace`, `traceback`, `tracing` and `var` in
 `correctness/messages`, and the programs and data of
 `performance/programs` but for `fib`, `loop`, `recgen`, `scan` and
 `susp`.  Many of those were in turn Icon's: a line `#SRC:` in a program
 says where Jcon had it from (`V9GEN` and `V9SAM` are the test suite and
 the sample programs of Icon 9, and `IPL` is the Icon program library).
+
+The programs of `correctness/icon`, with `cfuncs` and `extlvals` in
+`correctness/not-run`, are from the test suite of Icon 9 itself, in the
+Icon distribution, which is in the public domain.  So are the modules of
+the Icon program library in `correctness/icon/lib`.
+[correctness/icon/README.md](correctness/icon/README.md) says which
+commit they came from, and what was changed.

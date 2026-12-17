@@ -432,3 +432,27 @@ procedure tgcd()			#: test gcd
       write()
       }
 end
+
+#  (for the tests' harness: the modules of the Icon program library that
+#  this program links, with those that they link)
+#= library ../lib/core.icn core.icn
+#= library ../lib/levensht.icn levensht.icn
+#= library ../lib/options.icn options.icn
+#= library ../lib/printf.icn printf.icn
+#= library ../lib/rational.icn rational.icn
+#= library ../lib/convert.icn convert.icn
+#= library ../lib/datetime.icn datetime.icn
+#= library ../lib/factors.icn factors.icn
+#= library ../lib/io.icn io.icn
+#= library ../lib/lists.icn lists.icn
+#= library ../lib/math.icn math.icn
+#= library ../lib/numbers.icn numbers.icn
+#= library ../lib/random.icn random.icn
+#= library ../lib/records.icn records.icn
+#= library ../lib/scan.icn scan.icn
+#= library ../lib/sets.icn sets.icn
+#= library ../lib/sort.icn sort.icn
+#= library ../lib/strings.icn strings.icn
+#= library ../lib/tables.icn tables.icn
+#= library ../lib/equiv.icn equiv.icn
+#= library ../lib/indices.icn indices.icn

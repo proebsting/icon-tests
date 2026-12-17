@@ -17,14 +17,17 @@ load_adapter() {
     [ -n "$IMPL" ] || { echo "$0: $adapter does not set IMPL" >&2; exit 2; }
 }
 
-#  modules PROGRAM FROM DIR: put in DIR the modules that PROGRAM's lines
-#  "#= library SRC DEST" name (SRC under FROM, DEST under DIR), each
-#  prepared for linking by the adapter.
+#  modules PROGRAM FROM DIR: put in DIR the files that PROGRAM's lines
+#  "#= library SRC DEST" and "#= file SRC DEST" name (SRC under FROM,
+#  DEST under DIR).  Those of "#= library" are modules, and each is
+#  prepared for linking by the adapter; those of "#= file" are data,
+#  and are only copied.
 modules() {
-    sed -n 's/^#= library  *//p' "$1" >"$3/modules.txt"
-    while read -r src dest; do
+    sed -n -e 's/^#= library  */library /p' -e 's/^#= file  */file /p' "$1" >"$3/modules.txt"
+    while read -r kind src dest; do
         mkdir -p "$3/$(dirname "$dest")" &&
-            cp "$2/$src" "$3/$dest" &&
-            (cd "$3/$(dirname "$dest")" && library "$(basename "$dest")" </dev/null) || return 1
+            cp "$2/$src" "$3/$dest" || return 1
+        [ "$kind" = library ] || continue
+        (cd "$3/$(dirname "$dest")" && library "$(basename "$dest")" </dev/null) || return 1
     done <"$3/modules.txt"
 }

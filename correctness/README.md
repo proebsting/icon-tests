@@ -10,16 +10,20 @@ its standard error together.  A program passes if it writes exactly that.
 |---|---|---|
 | `language` | 30 | the features of the language and their combinations |
 | `jcon` | 81 | Jcon's test suite, much of which is that of Icon 9 |
+| `icon` | 13 | programs of Icon 9's own test suite that Jcon's lacks |
+| `icon/arizona` | 7 | more of those, whose output depends on Arizona's Icon or on the machine |
 | `messages` | 81 | run-time errors, tracebacks, `&trace`, `display` and `&dump`, with the text that `icont` writes |
 
-`language` and `jcon` are run if no group is named.  `messages` must be
-asked for:
+`language`, `jcon` and `icon` are run if no group is named.
+`icon/arizona` and `messages` must be asked for:
 
-    correctness/run icont messages
+    correctness/run icont messages icon/arizona
 
 The book says what an error message or a trace contains and not how it
 is laid out, so an implementation can fail all of `messages` and be
-right.  The group is for one that means to write what `icont` does.  The
+right.  The group is for one that means to write what `icont` does, as
+`icon/arizona` is ([icon/README.md](icon/README.md) says why each of its
+programs is there).  The
 [conformance suite](../conformance/README.md) checks the errors
 themselves, by number.
 
@@ -60,13 +64,18 @@ directory that has only its own files, `name.*`:
 - A line `#= args ...` in the program gives its arguments.
 - A line `#= library SRC DEST` has the file `SRC` of the group (by custom
   in `lib`) put beside the program as `DEST` and prepared for linking.
+- A line `#= file SRC DEST` has the file `SRC` of the group put beside
+  the program as `DEST`, for the program to read.
+
+The program is run as `./name.exe`, which is then its `&progname`.
 
 A program should not depend on the time, the machine, the order of a set
 or table, or whether the implementation has graphics.
 
 ## Programs that are not run
 
-`not-run` keeps seven programs of Jcon's suite that cannot be tests here:
+`not-run` keeps seven programs of Jcon's suite, and two of Icon's, that
+cannot be tests here:
 
 | Program | Why |
 |---|---|
@@ -75,3 +84,4 @@ or table, or whether the implementation has graphics.
 | `kwds` | writes every keyword, storage and times among them |
 | `recent` | depends on the directory and the environment it is run in |
 | `loadfunc`, `load1`, `load2` | load functions written in Java (`loadfunc.sh` ran the test) |
+| `cfuncs`, `extlvals` | Icon's: load functions written in C, from the Icon program library's `cfuncs` |

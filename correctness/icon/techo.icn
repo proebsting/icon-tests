@@ -61,3 +61,7 @@ procedure main()
       "of an Englishman!" ? echo() #3rd line
 
 end
+
+#  (for the tests' harness: the modules of the Icon program library that
+#  this program links, with those that they link)
+#= library lib/echo.icn echo.icn

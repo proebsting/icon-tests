@@ -13,3 +13,14 @@ procedure main()
    every n := !L do
       write(n, ": ", spell(n) | "[failed]")
 end
+
+#  (for the tests' harness: the modules of the Icon program library that
+#  this program links, with those that they link)
+#= library lib/numbers.icn numbers.icn
+#= library lib/factors.icn factors.icn
+#= library lib/strings.icn strings.icn
+#= library lib/io.icn io.icn
+#= library lib/lists.icn lists.icn
+#= library lib/random.icn random.icn
+#= library lib/equiv.icn equiv.icn
+#= library lib/indices.icn indices.icn

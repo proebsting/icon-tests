@@ -6,14 +6,16 @@
 #  what each writes with what Icon 9 writes (name.std).
 #
 #  impl is an adapter: a name in ../impl (such as icont) or the path of
-#  one.  The groups are the directories here: language, jcon and
-#  messages.  If none is named, language and jcon are run: the programs
-#  of messages show the text of icont's run-time errors, tracebacks and
-#  traces, which an implementation need not copy (see README.md).
+#  one.  The groups are the directories here: language, jcon, icon,
+#  icon/arizona and messages.  If none is named, language, jcon and icon
+#  are run.  The programs of messages show the text of icont's run-time
+#  errors, tracebacks and traces, and those of icon/arizona other things
+#  that are Arizona's Icon's own, which an implementation need not copy
+#  (see README.md).
 #
 #    -t secs   stop a program after secs seconds (default 60)
 #    -k dir    keep the output of each program that fails, as
-#              dir/group-name.out
+#              dir/group-name.out (with - for / in group)
 #    -u        write what each program gives as its name.std, and compare
 #              nothing: for new programs, with icont as impl
 #
@@ -39,7 +41,7 @@ done
 shift $((OPTIND - 1))
 [ $# -ge 1 ] || usage
 load_adapter "$1"; shift
-[ $# -gt 0 ] || set -- language jcon
+[ $# -gt 0 ] || set -- language jcon icon
 cd "$here" || exit 2
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/correct.XXXXXX") || exit 2
@@ -65,9 +67,10 @@ programs() {
 #
 # A program is built and run in a directory of its own, which has its
 # files (name.*) and nothing else.  It is built there by the name it has
-# here, since that is in what some write.  If there is a name.dat, that
-# is its standard input.  A line "#= args ..." in the program gives its
-# arguments.
+# here, since that is in what some write, and is run as ./name.exe, so
+# that &progname does not depend on where the directory is.  If there is
+# a name.dat, that is its standard input.  A line "#= args ..." in the
+# program gives its arguments.
 try() {
     group=${1%/*}
     name=${1##*/}
@@ -85,7 +88,7 @@ try() {
     if [ -f "$dir/$name.dat" ]; then
         stdin=$dir/$name.dat
     fi
-    (cd "$dir" && "$root/lib/limit" "$limit" "$dir/$name.exe" $args) \
+    (cd "$dir" && "$root/lib/limit" "$limit" "./$name.exe" $args) \
         <"$stdin" >"$dir/out.txt" 2>&1
     # (the status is not otherwise looked at: many programs end with an
     # error, which their output shows)
@@ -112,7 +115,7 @@ for p in $list; do
         bad=$((bad + 1))
         lines=$(diff "$p.std" "$dir/out.txt" | grep -c '^[<>]')
         echo "FAIL $p: output differs in $lines lines"
-        [ -z "$keep" ] || cp "$dir/out.txt" "$keep/$group-$name.out"
+        [ -z "$keep" ] || cp "$dir/out.txt" "$keep/$(echo "$group" | tr / -)-$name.out"
     fi
     rm -rf "$dir"
 done

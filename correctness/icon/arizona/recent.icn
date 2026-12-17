@@ -289,3 +289,9 @@ procedure same (a, b)
 	if a[i] ~=== b[i] then fail
     return
     end
+
+#  (for the tests' harness: the files beside this program in Icon's
+#  tests/general that it reads, or looks for)
+#= file lib/concord.dat concord.dat
+#= file lib/recogn.dat recogn.dat
+#= file lib/Makefile Makefile
