@@ -1,0 +1,45 @@
+#
+#  empty-expressions.icn -- an empty expression that is written, () or
+#  {}, is an expression, not one that was left out.  The book's grammar
+#  tells them apart: [ ] has an expression-list with its one expression
+#  omitted, and [()] has one whose expression is ( expressionopt ).  It
+#  does not say outright what () and {} produce; these checks take them
+#  to produce the null value, as an omitted argument does.
+#
+#  icont does not tell them apart: its parser gives (), {} and an
+#  omitted expression the same node, so [()] is [], p(()) passes no
+#  argument, and an else clause of {} is no else clause.  Elsewhere, as
+#  in [1, ()], they are the null value.  (Jcon and Gcon follow icont.)
+#  {}(e1, ..., en), the fourth of the family, stops the program, so it
+#  is in empty-invoked.icn.
+#
+#@ empty.paren-in-list sensible *[()] is 1: the list has one value, as [x1] does, not none, as [ ] does
+#^ empty.paren-in-list book 250 Appendix A, Syntax, parenthesized-expression and list-expression
+#" empty.paren-in-list parenthesized-expression: ( expressionopt )
+#^ empty.paren-in-list book 303 Appendix D, Other Operations, [x1, x2, ..., xn]
+#" empty.paren-in-list [x1, x2, ..., xn] produces a list containing the values x1, x2, ..., xn. [ ] produces an empty list.
+#@ empty.paren-in-longer-list sensible *[1, ()] is 2 (icont agrees: it drops () only when it is all there is)
+#^ empty.paren-in-longer-list book 303 Appendix D, Other Operations, [x1, x2, ..., xn]
+#" empty.paren-in-longer-list [x1, x2, ..., xn] produces a list containing the values x1, x2, ..., xn.
+#@ empty.paren-argument sensible p(()) passes one argument: with p(a[]), *a is 1, as with p(&null)
+#^ empty.paren-argument book 250 Appendix A, Syntax, parenthesized-expression and invocation-expression
+#" empty.paren-argument parenthesized-expression: ( expressionopt )
+#^ empty.paren-argument book 31 Chapter 2, Expressions, Argument Evaluation
+#" empty.paren-argument If an argument is omitted, as in write(), the value of that argument is null.
+#@ empty.brace-else sensible if &fail then 1 else {} has an else clause, so it produces the null value rather than failing
+#^ empty.brace-else book 312 Appendix D, Control Structures, if expr1 then expr2 else expr3
+#" empty.brace-else if expr1 then expr2 else expr3 produces the outcome of expr2 if expr1 succeeds, otherwise the outcome of expr3. The else clause is optional.
+#^ empty.brace-else book 250 Appendix A, Syntax, compound-expression
+#" empty.brace-else compound-expression: { expression-sequence }
+
+procedure main()
+   conform_eq("empty.paren-in-list", image(*[()]) | "fails", "1")
+   conform_eq("empty.paren-in-longer-list", image(*[1, ()]) | "fails", "2")
+   conform_eq("empty.paren-argument", image(count(())) | "fails", "1")
+   conform_eq("empty.brace-else", image(if &fail then 1 else {}) | "fails", "&null")
+end
+
+# count returns the number of arguments it was given.
+procedure count(a[])
+   return *a
+end

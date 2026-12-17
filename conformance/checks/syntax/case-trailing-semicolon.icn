@@ -1,0 +1,17 @@
+#
+#  case-trailing-semicolon.icn -- a semicolon after the last clause of a
+#  case expression is a syntax error: in the book's grammar, a semicolon
+#  in a case-list is always followed by another clause.  (On separate
+#  lines no semicolon is inserted before the closing brace, since a
+#  brace does not begin an expression.)  The check passes if the program
+#  cannot be built.
+#
+#@ syntax.case-trailing-semicolon required case 1 of { 1: e; } is a syntax error
+#^ syntax.case-trailing-semicolon book 251 Appendix A, Syntax, case-list
+#" syntax.case-trailing-semicolon case-list: case-clause case-clause ; case-list
+#= compile-fail pass
+
+procedure main()
+   case 1 of { 1: &null; }
+   conform_result("syntax.case-trailing-semicolon", "fail", "the program was built", "a syntax error")
+end

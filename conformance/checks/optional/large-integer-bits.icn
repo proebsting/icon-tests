@@ -1,0 +1,55 @@
+#
+#  large-integer-bits.icn -- iand, ior, ixor, icom and ishift on large
+#  integers, negative ones above all.  Large integers are optional; where
+#  they are there, the bit operations take them, since "there is no
+#  limitation on the magnitude of integers".  icom(1) = -2 and ishift's
+#  sign extension say that integers are two's complement, as if the sign
+#  bit were repeated without end; that is the only meaning that "bitwise"
+#  can have for a negative integer of any size.
+#
+#  icont gets most of these right, but it gives 0 for a result of -2^64,
+#  -2^96, -2^128 and so on (a negative power of two whose digits fill
+#  whole words): ixor(-1, 2^64 - 1) is 0.  The word-carry checks show it.
+#
+#@ bits.large.iand-negative optional iand(-(2^70), 2^71 - 1) is 2^70
+#^ bits.large.iand-negative book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.iand-negative The function iand(i, j) produces the bitwise and of i and j.
+#^ bits.large.iand-negative book 67 Chapter 5, Numerical Computation and Bit Operations, Notes, Large Integers
+#" bits.large.iand-negative As mentioned in the beginning of this chapter, there is no limitation on the magnitude of integers in Icon.
+#@ bits.large.ior-negative optional ior(-(2^70), 2^70 - 1) is -1
+#^ bits.large.ior-negative book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.ior-negative The functions ior(i, j) and ixor(i, j) produce the bitwise inclusive and exclusive or of i and j, respectively.
+#@ bits.large.ixor-negative optional ixor(-(2^70), 2^70) is -(2^71)
+#^ bits.large.ixor-negative book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.ixor-negative The functions ior(i, j) and ixor(i, j) produce the bitwise inclusive and exclusive or of i and j, respectively.
+#@ bits.large.icom optional icom(2^70) is -(2^70) - 1, as icom(1) is -2
+#^ bits.large.icom book 67 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.icom The function icom(i) produces the bitwise complement of i.
+#@ bits.large.ishift-sign optional ishift(-(2^70) - 1, -69) is -3: a right shift extends the sign
+#^ bits.large.ishift-sign book 67 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.ishift-sign If j is negative, i is shifted to the right with sign extension.
+#@ bits.large.iand-word-carry optional iand(-(2^63), -(2^63) - 1) is -(2^64)
+#^ bits.large.iand-word-carry book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.iand-word-carry The function iand(i, j) produces the bitwise and of i and j.
+#^ bits.large.iand-word-carry book 67 Chapter 5, Numerical Computation and Bit Operations, Notes, Large Integers
+#" bits.large.iand-word-carry As mentioned in the beginning of this chapter, there is no limitation on the magnitude of integers in Icon.
+#@ bits.large.ixor-word-carry optional ixor(-1, 2^64 - 1) is -(2^64)
+#^ bits.large.ixor-word-carry book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.ixor-word-carry The functions ior(i, j) and ixor(i, j) produce the bitwise inclusive and exclusive or of i and j, respectively.
+#@ bits.large.ixor-two-words optional ixor(-1, 2^128 - 1) is -(2^128)
+#^ bits.large.ixor-two-words book 66 Chapter 5, Numerical Computation and Bit Operations, Bit Operations
+#" bits.large.ixor-two-words The functions ior(i, j) and ixor(i, j) produce the bitwise inclusive and exclusive or of i and j, respectively.
+#= no-result absent
+
+procedure main()
+   local b
+   b := 2 ^ 70
+   conform_eq("bits.large.iand-negative", string(iand(-b, 2 ^ 71 - 1)), "1180591620717411303424")
+   conform_eq("bits.large.ior-negative", string(ior(-b, b - 1)), "-1")
+   conform_eq("bits.large.ixor-negative", string(ixor(-b, b)), "-2361183241434822606848")
+   conform_eq("bits.large.icom", string(icom(b)), "-1180591620717411303425")
+   conform_eq("bits.large.ishift-sign", string(ishift(-b - 1, -69)), "-3")
+   conform_eq("bits.large.iand-word-carry", string(iand(-(2 ^ 63), -(2 ^ 63) - 1)), "-18446744073709551616")
+   conform_eq("bits.large.ixor-word-carry", string(ixor(-1, 2 ^ 64 - 1)), "-18446744073709551616")
+   conform_eq("bits.large.ixor-two-words", string(ixor(-1, 2 ^ 128 - 1)), "-340282366920938463463374607431768211456")
+end

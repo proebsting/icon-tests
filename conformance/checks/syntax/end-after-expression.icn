@@ -1,0 +1,20 @@
+#
+#  end-after-expression.icn -- a procedure whose body and end are on one
+#  line, with no semicolon before end, is a program.  In the book's
+#  grammar the body is an expression-sequence, followed by end with no
+#  separator; only the header ends with a semicolon.  Nor does a line
+#  break put one there: a semicolon is inserted only if the next line
+#  begins with an expression, and end does not.
+#
+#  icont refuses the program ("missing semicolon or operator").
+#
+#@ syntax.end-after-expression required procedure main(); e end, all on one line, is a program
+#^ syntax.end-after-expression book 248 Appendix A, Syntax, Programs, procedure-declaration
+#" syntax.end-after-expression procedure-declaration: header localsopt initial-clauseopt expression-sequenceopt end header: procedure identifier ( parameter-listopt ) ;
+#^ syntax.end-after-expression book 249 Appendix A, Syntax, Programs, expression-sequence
+#" syntax.end-after-expression expression-sequence: expressionopt expressionopt ; expression-sequence
+#^ syntax.end-after-expression book 256 Appendix A, Syntax, Program Layout, Semicolons and Line Breaks
+#" syntax.end-after-expression it automatically inserts a semicolon at the end of a line if an expression ends on that line and the next line begins with another expression.
+#= compile-fail fail
+
+procedure main(); conform_pass("syntax.end-after-expression") end

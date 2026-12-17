@@ -11,7 +11,7 @@
     "config": { "type": "string", "description": "How it was used, as its adapter names it: default, -f d, goconx, goconc." },
     "test": { "type": "string", "description": "The check program that gave the result, relative to conformance/." },
     "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$", "description": "The check, unique in the suite." },
-    "class": { "enum": ["required", "optional", "sysdef"], "description": "required: the language defines it; optional: the definition lets an implementation lack it; sysdef: the definition leaves it to the implementation." },
+    "class": { "enum": ["required", "optional", "sysdef", "reference", "sensible"], "description": "required: the language defines it; optional: the definition lets an implementation lack it; sysdef: the definition leaves it to the implementation; reference: the definition is silent, and the check expects what icont 9.5 does; sensible: the definition is silent or unclear, and the check expects what a plain reading of it suggests, which icont 9.5 may not do.  A reference or sensible check that is not passed is a difference, not a departure from the language." },
     "description": { "type": "string", "description": "What the check checks." },
     "citations": {
       "type": "array",

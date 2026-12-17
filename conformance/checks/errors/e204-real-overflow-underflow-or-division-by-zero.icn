@@ -1,0 +1,16 @@
+#
+#  The run-time error 204, real overflow, underflow, or division by zero: the program stops with it.
+#
+#@ error.204 required 1.0e308 * 10.0 is run-time error 204, real overflow, underflow, or division by zero
+#^ error.204 book 322 Appendix G, Error Messages, Run-Time Errors
+#" error.204 204 real overflow, underflow, or division by zero
+#= runerr error.204 204
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := 1.0e308 * 10.0
+   conform_result("error.204", "fail", "no error", "error 204")
+end

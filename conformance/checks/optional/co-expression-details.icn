@@ -1,0 +1,46 @@
+#
+#  co-expression-details.icn -- what a co-expression does with its
+#  locals, when it is used up, and what it has produced.  Co-expressions
+#  are optional (co-expressions.icn checks that they are there); these
+#  checks are absent if they are not.
+#
+#@ coexp.locals-copied optional create copies the locals: a later assignment to x does not change what create x produces
+#^ coexp.locals-copied book 112 Chapter 9, Co-Expressions, Co-Expression Environments
+#" coexp.locals-copied These copies have the values of the corresponding local variables at the time the create expression is evaluated.
+#@ coexp.exhausted-fails optional @C fails when C has no more results, and fails again if activated again
+#^ coexp.exhausted-fails book 111 Chapter 9, Co-Expressions, Activating Co-Expressions
+#" coexp.exhausted-fails The activation operation itself produces at most one result, but it fails when all results of the co-expression have been produced.
+#@ coexp.size optional *C is the number of results C has produced: 0 at first, and not counting a failed activation
+#^ coexp.size book 112 Chapter 9, Co-Expressions, Number of Values Produced
+#" coexp.size The "size" of a co-expression, given by *C, is the number of results it has produced. Each successful activation of a co-expression increments its size (which starts at 0).
+#@ coexp.refresh optional ^C starts again, with the locals as they were when C was created, and leaves C as it was
+#^ coexp.refresh book 112 Chapter 9, Co-Expressions, Co-Expression Environments
+#" coexp.refresh When a new co-expression is created by ^C, new copies of the dynamic local variables are made, but with the values they had at the time that C was originally created.
+#^ coexp.refresh book 112 Chapter 9, Co-Expressions, Refreshing Co-Expressions
+#" coexp.refresh in fact, it does not change C, but instead produces a new co-expression.
+#= compile-fail absent
+#= no-result absent
+
+procedure main()
+   local x, C, D, s
+
+   x := 2
+   C := create x
+   x := 3
+   conform_eq("coexp.locals-copied", image(@C) | "fails", "2")
+
+   C := create 1 to 2
+   s := image(*C)
+   every 1 to 3 do
+      s ||:= " " || (image(@C) | "fails") || ":" || *C
+   conform_eq("coexp.size", s, "0 1:1 2:2 fails:2")
+   conform_eq("coexp.exhausted-fails", image(@C) | "fails", "fails")
+
+   x := 1
+   C := create (x +:= 10) | (x +:= 100)
+   x := 5
+   s := image(@C) || " " || image(@C)
+   D := ^C
+   s ||:= " " || image(@D) || " " || *D || " " || *C
+   conform_eq("coexp.refresh", s, "11 111 11 1 2")
+end

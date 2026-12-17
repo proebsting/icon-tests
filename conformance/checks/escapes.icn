@@ -1,0 +1,93 @@
+#
+#  escapes.icn -- escape sequences in string and cset literals, as the
+#  book's Appendix A gives them (pp. 254-255; the release notes add
+#  nothing).  The book lists \b \d \e \f \l \n \r \t \v \' \" \\ \ddd \xdd
+#  and \^c, and says a backslash before anything else is ignored.
+#
+#  icont departs from that in two places, both from its escape table
+#  (src/h/esctab.h, used by src/common/literals.c), whose row for the octal digits runs on to 8 and 9,
+#  and whose capital letters are escapes like the lower-case ones:
+#  "\8" is char(8), "\9" is char(9) and "\N" is a newline.
+#
+#  Where the book is silent, the reference checks expect what icont
+#  does: "\x" with no hexadecimal digit after it, and an octal escape
+#  over \377.
+#
+#@ escape.octal-three-digits required "\0439" is "#9": \ddd takes at most three octal digits
+#^ escape.octal-three-digits book 254 Appendix A, Syntax, Escape Sequences
+#" escape.octal-three-digits \ddd octal code
+#^ escape.octal-three-digits book 255 Appendix A, Syntax, Escape Sequences
+#" escape.octal-three-digits The sequence \ddd stands for the character with octal code ddd, where d is an octal digit 0, 1, ..., 7.
+#@ escape.hex-two-digits required "\x412" is "A2": \xdd takes at most two hexadecimal digits
+#^ escape.hex-two-digits book 254 Appendix A, Syntax, Escape Sequences
+#" escape.hex-two-digits \xdd hexadecimal code
+#@ escape.short-codes required "\43" is "#" and "\xa" is "\x0a", the book's examples of fewer digits
+#^ escape.short-codes book 255 Appendix A, Syntax, Escape Sequences
+#" escape.short-codes For example, \43 specifies the ASCII character #, and \xa is equivalent to \x0a.
+#@ escape.hex-case required "\xA" is "\xa": upper- and lower-case hexadecimal digits are the same
+#^ escape.hex-case book 255 Appendix A, Syntax, Escape Sequences
+#" escape.hex-case Upper- and lowercase hexadecimal digits, such as a and A, are equivalent.
+#@ escape.control-low-bits required "\^?" is "\x1f": \^c is the low five bits of c, not DEL
+#^ escape.control-low-bits book 255 Appendix A, Syntax, Escape Sequences
+#" escape.control-low-bits Specifically, \^c stands for the character corresponding to the five low-order bits of c.
+#@ escape.control-case required "\^a" and "\^A" are both "\x01"
+#^ escape.control-case book 255 Appendix A, Syntax, Escape Sequences
+#" escape.control-case For example, \^A stands for control-A. Specifically, \^c stands for the character corresponding to the five low-order bits of c.
+#@ escape.letters required "\b\d\e\f\l\n\r\t\v" are backspace, delete, escape, formfeed, linefeed, newline, return, tab and vertical tab
+#^ escape.letters book 254 Appendix A, Syntax, Escape Sequences
+#" escape.letters The escape sequences and the characters that they stand for are:
+#@ escape.unlisted required "\a" is "a" and "\q" is "q": a backslash before a character not in the list is ignored
+#^ escape.unlisted book 255 Appendix A, Syntax, Escape Sequences
+#" escape.unlisted If the character following a backslash is not one of those in the preceding list, the backslash is ignored. Therefore, \a stands for a.
+#@ escape.eight-nine required "\8" is "8" and "\9" is "9": 8 and 9 are not octal digits, so the backslash is ignored
+#^ escape.eight-nine book 255 Appendix A, Syntax, Escape Sequences
+#" escape.eight-nine The sequence \ddd stands for the character with octal code ddd, where d is an octal digit 0, 1, ..., 7.
+#^ escape.eight-nine book 255 Appendix A, Syntax, Escape Sequences
+#" escape.eight-nine If the character following a backslash is not one of those in the preceding list, the backslash is ignored.
+#@ escape.capitals required "\B\D\E\F\L\N\R\T\V" is "BDEFLNRTV": the escapes are lower-case letters, so the backslash is ignored
+#^ escape.capitals book 254 Appendix A, Syntax, Escape Sequences
+#" escape.capitals The escape sequences and the characters that they stand for are:
+#^ escape.capitals book 255 Appendix A, Syntax, Escape Sequences
+#" escape.capitals If the character following a backslash is not one of those in the preceding list, the backslash is ignored.
+#@ escape.capital-x required "\X41" is "X41": \X is not \x
+#^ escape.capital-x book 255 Appendix A, Syntax, Escape Sequences
+#" escape.capital-x If the character following a backslash is not one of those in the preceding list, the backslash is ignored.
+#@ escape.cset required the cset '\N\8' is 'N8': a cset literal has the same escapes
+#^ escape.cset book 254 Appendix A, Syntax, Literals
+#" escape.cset A single quote may not appear within the enclosing quotes unless it is escaped. Escape sequences are described below.
+#^ escape.cset book 255 Appendix A, Syntax, Escape Sequences
+#" escape.cset If the character following a backslash is not one of those in the preceding list, the backslash is ignored.
+#@ escape.hex-no-digits reference "\x" with no hexadecimal digit after it is "\x00", as in icont (the book does not say)
+#^ escape.hex-no-digits book 255 Appendix A, Syntax, Escape Sequences
+#" escape.hex-no-digits Only enough digits need to be given to specify the desired octal or hexadecimal number, provided the characters that follow cannot be interpreted as part of the escape sequence.
+#^ escape.hex-no-digits iconsrc - src/common/literals.c, escape()
+#@ escape.octal-over-377 reference "\400\777" is "\x00\xff": an octal escape over \377 keeps its low eight bits, as in icont (the book does not say)
+#^ escape.octal-over-377 book 255 Appendix A, Syntax, Escape Sequences
+#" escape.octal-over-377 The sequence \ddd stands for the character with octal code ddd, where d is an octal digit 0, 1, ..., 7.
+#^ escape.octal-over-377 iconsrc - src/common/literals.c, escape()
+
+procedure main()
+   conform_eq("escape.octal-three-digits", image("\0439"), "\"#9\"")
+   conform_eq("escape.hex-two-digits", image("\x412"), "\"A2\"")
+   conform_eq("escape.short-codes", image("\43" || "\xa"), image("#" || "\x0a"))
+   conform_eq("escape.hex-case", image("\xA" || "\x4A"), image("\xa" || "\x4a"))
+   conform_eq("escape.control-low-bits", image("\^?"), "\"\\x1f\"")
+   conform_eq("escape.control-case", image("\^a" || "\^A"), "\"\\x01\\x01\"")
+   conform_eq("escape.letters", codes("\b\d\e\f\l\n\r\t\v"), "8 127 27 12 10 10 13 9 11")
+   conform_eq("escape.unlisted", image("\a\q"), "\"aq\"")
+   conform_eq("escape.eight-nine", image("\8\9"), "\"89\"")
+   conform_eq("escape.capitals", image("\B\D\E\F\L\N\R\T\V"), "\"BDEFLNRTV\"")
+   conform_eq("escape.capital-x", image("\X41"), "\"X41\"")
+   conform_eq("escape.cset", image('\N\8'), "'8N'")
+   conform_eq("escape.hex-no-digits", image("\x"), "\"\\x00\"")
+   conform_eq("escape.octal-over-377", image("\400\777"), "\"\\x00\\xff\"")
+end
+
+# codes returns the character codes of s, separated by blanks.
+procedure codes(s)
+   local r, c
+   r := ""
+   every c := !s do
+      r ||:= (if *r > 0 then " " else "") || ord(c)
+   return r
+end

@@ -1,0 +1,16 @@
+#
+#  The run-time error 110, string or list expected: the program stops with it.
+#
+#@ error.110 required &null[1:2] is run-time error 110, string or list expected
+#^ error.110 book 321 Appendix G, Error Messages, Run-Time Errors
+#" error.110 110 string or list expected
+#= runerr error.110 110
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := &null[1:2]
+   conform_result("error.110", "fail", "no error", "error 110")
+end

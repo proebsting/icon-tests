@@ -7,12 +7,12 @@ without the others:
 
 | Suite | What it asks | What it gives |
 |---|---|---|
-| [conformance](conformance/README.md) | Does the implementation have the language's features, and do what the book says where implementations tend to differ? | a line of JSON for each of 277 checks, with the passage that requires it |
+| [conformance](conformance/README.md) | Does the implementation have the language's features, and do what the book says where implementations tend to differ? | a line of JSON for each of 334 checks, with the passage that requires it |
 | [correctness](correctness/README.md) | Do whole programs write what they write under Icon 9? | `ok` or `FAIL` for each of 192 programs |
 | [performance](performance/README.md) | How fast do programs run, and how does that compare? | a table of CPU times for 12 programs |
 
 The conformance suite takes its answers from the definition of the
-language, so even Arizona's `icont` fails two of its checks.  The
+language, so even Arizona's `icont` fails some of its checks.  The
 correctness suite takes them from `icont` 9.5.25a, so it also sees
 differences that the language allows.
 [doc/CONFORMANCE.md](doc/CONFORMANCE.md) says what defines Icon and how

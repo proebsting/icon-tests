@@ -1,0 +1,16 @@
+#
+#  The run-time error 207, invalid field name: the program stops with it.
+#
+#@ error.207 required q(1).a is run-time error 207, invalid field name
+#^ error.207 book 322 Appendix G, Error Messages, Run-Time Errors
+#" error.207 207 invalid field name
+#= runerr error.207 207
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := q(1).a
+   conform_result("error.207", "fail", "no error", "error 207")
+end

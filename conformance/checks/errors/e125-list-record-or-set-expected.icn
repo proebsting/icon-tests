@@ -1,0 +1,16 @@
+#
+#  The run-time error 125, list, record, or set expected: the program stops with it.
+#
+#@ error.125 required sortf(1, 1) is run-time error 125, list, record, or set expected
+#^ error.125 book 322 Appendix G, Error Messages, Run-Time Errors
+#" error.125 125 list, record, or set expected
+#= runerr error.125 125
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := sortf(1, 1)
+   conform_result("error.125", "fail", "no error", "error 125")
+end

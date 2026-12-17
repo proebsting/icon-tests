@@ -73,6 +73,17 @@ source of expected output for tests.
 5. **Where every document is silent, `icont` is the best guide.**  A
    difference there is a difference from the reference implementation,
    not from the language.  Record it, but don't call it nonconforming.
+   The conformance checks of class `reference` are of this kind: `"\x"`
+   with no hexadecimal digit after it is `"\x00"`, as in `icont`.
+6. **Where `icont` is the only guide but its answer makes no sense,
+   say what would.**  Some of what `icont` does where the documents are
+   silent or unclear comes from accidents of its implementation.  For
+   example, its parser gives `()` and an expression left out the same
+   node, so `*[()]` is 0, though the book's grammar tells them apart.
+   Following `icont` there is compatible, and doing the sensible thing is
+   defensible; neither is nonconforming.  The conformance checks of class
+   `sensible` expect the sensible answer, and their comments say what
+   `icont` does, so that an implementation can show which way it went.
 
 ## Sorting a difference
 

@@ -1,0 +1,16 @@
+#
+#  The run-time error 126, list or record expected: the program stops with it.
+#
+#@ error.126 required 1 ! "abc" is run-time error 126, list or record expected
+#^ error.126 book 322 Appendix G, Error Messages, Run-Time Errors
+#" error.126 126 list or record expected
+#= runerr error.126 126
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := 1 ! "abc"
+   conform_result("error.126", "fail", "no error", "error 126")
+end

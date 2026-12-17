@@ -1,0 +1,15 @@
+#
+#  The run-time error 117, missing main procedure: a program with no
+#  procedure main stops with it when it starts.  (It is not a reason to
+#  refuse to build the program: the book counts it among the run-time
+#  errors, not the errors of translation or linking.)
+#
+#@ error.117 required a program with no procedure main is run-time error 117, missing main procedure
+#^ error.117 book 321 Appendix G, Error Messages, Run-Time Errors
+#" error.117 117 missing main procedure
+#= runerr error.117 117
+#= compile-fail fail
+
+procedure notmain()
+   conform_result("error.117", "fail", "no error", "error 117")
+end

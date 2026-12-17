@@ -14,7 +14,9 @@ What "conform" means, and which documents define Icon, is in
 definition is the book, *The Icon Programming Language*, third
 edition, as amended by Icon 9.5's release notes.  The expected results
 come from those documents, not from any implementation.  So `icont`
-fails a check where it departs from the book.
+fails a check where it departs from the book.  Where the documents
+are silent, a few checks of their own classes (`reference` and
+`sensible`, below) record what `icont` does, or what would make sense.
 
 ## Running it
 
@@ -44,17 +46,24 @@ time limit), so it runs on Linux and macOS.
 | `variables.icn` | `variable`, `display` and `name` with local variables |
 | `progname.icn`, `error-conversion.icn`, `trace.icn` | assigning `&progname`; `&error`; `&trace` counting down |
 | `cputime.icn` | `&time` starts near zero, grows while the program computes, and does not grow while it waits in `delay` |
+| `escapes.icn` | escape sequences in string and cset literals, as Appendix A gives them, and two cases it leaves open |
+| `tables-sets.icn` | tables and sets without depending on their order: default values, `key`, `sort`, and what `insert`, `delete` and `member` produce |
+| `empty-expressions.icn`, `empty-invoked.icn` | `()` and `{}` written as expressions, which `icont` takes for expressions left out |
+| `syntax/` | edge cases of the grammar, one program each: `end` after an expression on one line, a semicolon after a case's last clause |
 | `link/` | `link` with a relative path and with a complete path, to a module in `files/` |
 | `features.icn` | `&features` tells the truth about the features that are functions; `&features`, `&version` and how reals print, as information |
-| `optional/` | co-expressions, large integers, pipes, `system`, environment variables |
+| `optional/` | co-expressions and what they do with locals, results and `^C`; large integers and the bit operations on them; pipes, `system`, environment variables |
 | `amendments/` | the features that the 9.5 release notes add to the book: reading a directory (9.3.2), and CR and CR+LF line ends (9.3.1) |
-| `errors/` | 31 run-time errors of Appendix G, each caused by a simple expression (`icont` 9.5 gives each the expected number) |
+| `errors/` | 38 run-time errors of Appendix G, each caused by a simple expression (`icont` 9.5 gives each the expected number) |
 
 Not checked yet:
 - `IPATH` and `LPATH`;
-- tables and sets, whose order the book leaves unpredictable;
+- tables and sets beyond what `tables-sets.icn` checks;
 - graphics beyond the existence of its functions and keywords;
-- the remaining run-time errors.
+- the remaining run-time errors: those of capacity (302-318), those
+  that `icont` raises for no ordinary value (119, 123), those of optional
+  features (121, 216, 401), integer overflow (203), which large integers
+  prevent, and input/output error (214).
 
 Not checked, by design: the layout of trace messages and error
 messages.  The book says what they contain, not how they are laid out
@@ -84,7 +93,7 @@ Each line is one JSON object; `result.schema.json` is its schema.
 | `impl`, `config` | the implementation and how it was used, from the adapter |
 | `test` | the check program that produced the result, relative to `conformance/` |
 | `id` | the check, unique in the suite |
-| `class` | `required`, `optional` or `sysdef` (left to the implementation) |
+| `class` | `required`, `optional`, `sysdef` (left to the implementation), `reference` or `sensible` (see below) |
 | `description` | what the check checks |
 | `citations` | where the definition says so: document, URL, section, printed page, and the document's own words |
 | `status` | `pass`, `fail`, `absent` (an optional feature is not there), `info` (a value left to the implementation, in `got`), or `error` (the check could not be made) |
@@ -94,6 +103,19 @@ Each line is one JSON object; `result.schema.json` is its schema.
 A required check that is not `pass` is a departure from the language.
 An optional check that is `absent` is allowed.  `sysdef` checks are
 `info`: they record a value the language leaves to the implementation.
+
+Two classes are for what the documents do not settle.  Neither is part
+of the definition, so a check of either that is not `pass` is a
+difference, not a departure:
+
+- `reference`: the documents are silent, and the check expects what
+  `icont` 9.5 does, the best guide there (as in `"\x"` with no digit after
+  it).  It cites the passage that leaves the case open, and `icont`'s
+  sources.
+- `sensible`: the documents are silent or unclear, `icont` does
+  something odd, and the check expects what a plain reading of the
+  documents suggests (as in `*[()]`, which is 0 in `icont`).  Its
+  comments say what `icont` does.
 
 ## Writing a check
 
@@ -124,7 +146,8 @@ these, and the program cannot change them:
 
 - `#@` declares a check: its id, its class, and what it checks.
 - `#^` cites a document: a key of `lib/documents.txt` (`book`,
-  `gbook`, `relnotes`, `icont`), the printed page or `-`, and the
+  `gbook`, `relnotes`, `icont`, and `iconsrc`, the sources of Icon 9.5,
+  for a `reference` check), the printed page or `-`, and the
   section.  A check may have several.
 - `#"` gives the document's own words, for the citation before it.
   Copy the words exactly; check page numbers against the document.

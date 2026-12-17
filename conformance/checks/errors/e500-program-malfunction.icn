@@ -1,0 +1,16 @@
+#
+#  The run-time error 500, program malfunction: the program stops with it.
+#
+#@ error.500 required runerr(500) is run-time error 500, program malfunction
+#^ error.500 book 322 Appendix G, Error Messages, Run-Time Errors
+#" error.500 500 program malfunction
+#= runerr error.500 500
+
+record r(a)
+record q(b)
+
+procedure main()
+   local x, y
+   x := runerr(500)
+   conform_result("error.500", "fail", "no error", "error 500")
+end

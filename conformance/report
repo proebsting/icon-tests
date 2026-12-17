@@ -51,9 +51,9 @@ END {
     h = "| Class | Status |"; u = "|---|---|"
     for (c = 1; c <= ncol; c++) { h = h " " cols[c] " |"; u = u "--:|" }
     print h; print u
-    split("required optional sysdef", cl, " ")
+    split("required optional reference sensible sysdef", cl, " ")
     split("pass fail absent error info", sts, " ")
-    for (i = 1; i <= 3; i++)
+    for (i = 1; i <= 5; i++)
         for (j = 1; j <= 5; j++) {
             line = "| " cl[i] " | " sts[j] " |"; any = 0
             for (c = 1; c <= ncol; c++) {
@@ -63,11 +63,13 @@ END {
             }
             if (any) print line
         }
-    for (pass = 1; pass <= 3; pass++) {
+    for (pass = 1; pass <= 5; pass++) {
         print ""
         if (pass == 1) print "## Required checks not passed by every implementation"
         if (pass == 2) print "## Optional features not present in every implementation"
-        if (pass == 3) print "## Values left to the implementation"
+        if (pass == 3) print "## Where the documents are silent: differences from icont"
+        if (pass == 4) print "## Where the documents are silent: departures from sensible behaviour"
+        if (pass == 5) print "## Values left to the implementation"
         print ""
         h = "| Check | Test |"; u = "|---|---|"
         for (c = 1; c <= ncol; c++) { h = h " " cols[c] " |"; u = u "---|" }
@@ -75,13 +77,11 @@ END {
         shown = 0
         for (i = 1; i <= nid; i++) {
             id = ids[i]
-            if (pass == 1 && class[id] != "required") continue
-            if (pass == 2 && class[id] != "optional") continue
-            if (pass == 3 && class[id] != "sysdef") continue
+            if (class[id] != cl[pass]) continue
             same = 1
             for (c = 1; c <= ncol; c++)
                 if (status[id, cols[c]] != "pass") same = 0
-            if (same && pass < 3) continue
+            if (same && cl[pass] != "sysdef") continue
             line = "| `" id "` | " test[id] " |"
             for (c = 1; c <= ncol; c++) {
                 st = status[id, cols[c]]

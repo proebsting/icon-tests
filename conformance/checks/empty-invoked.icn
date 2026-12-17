@@ -1,0 +1,19 @@
+#
+#  empty-invoked.icn -- {}(1, 2) invokes the value of {}, the null value,
+#  which is run-time error 106, as &null(1, 2) is.  It is not the mutual
+#  evaluation (1, 2), whose expression before the parentheses is left
+#  out.  icont makes it (1, 2), which produces 2 (and makes {}() fail):
+#  see empty-expressions.icn.
+#
+#@ empty.brace-invoked sensible {}(1, 2) is run-time error 106, as &null(1, 2) is, not the mutual evaluation (1, 2)
+#^ empty.brace-invoked book 250 Appendix A, Syntax, invocation-expression and mutual-evaluation-expression
+#" empty.brace-invoked invocation-expression: expressionopt ( expression-list ) expressionopt { expression-list } mutual-evaluation-expression: ( expression-list )
+#^ empty.brace-invoked book 93 Chapter 7, Expression Evaluation, Mutual Evaluation
+#" empty.brace-invoked If the value of expr is an integer i, the result is the result of expri. If the value of expr is a function or procedure, however, the function or procedure is called with the arguments, and the outcome of the expression is the outcome of the call.
+#= runerr empty.brace-invoked 106
+
+procedure main()
+   local x
+   x := {}(1, 2)
+   conform_result("empty.brace-invoked", "fail", "no error", "error 106")
+end

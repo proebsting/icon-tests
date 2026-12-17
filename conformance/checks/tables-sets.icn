@@ -1,0 +1,117 @@
+#
+#  tables-sets.icn -- tables and sets, checked without depending on the
+#  order in which !T, key(T) and !S generate, which the book leaves
+#  unpredictable: what sort() makes of them, key(), a table's default
+#  value, and what insert(), delete() and member() produce.
+#
+#@ table.default required a table's default value is produced for a key not in it, and the key is not added
+#^ table.default book 82 Chapter 6, Structures, Tables
+#" table.default Therefore, if "way" has not been assigned a value in words, the expression words["way"] produces the default value of 0, but "way" is not added to the table and the size of the table does not change.
+#@ table.default-null required table() has the null value as its default
+#^ table.default-null book 293 Appendix D, Functions, table(x)
+#" table.default-null table(x) produces a table with a default value x. Default: x &null
+#@ table.augmented-adds required T[k] +:= 1 with k not in T adds k, with the default value plus 1
+#^ table.augmented-adds book 82 Chapter 6, Structures, Tables
+#" table.augmented-adds On the other hand, words["way"] +:= 1 adds "way" to words and increases the size of words by 1.
+#@ table.key required key(T) generates each key of T once
+#^ table.key book 283 Appendix D, Functions, key(T)
+#" table.key key(T) generates the keys in table T.
+#@ table.sort-1 required sort(T, 1) is a list of [key, value] lists, sorted by key
+#^ table.sort-1 book 291 Appendix D, Functions, sort(X, i)
+#" table.sort-1 For i = 1 or 2, the list elements are two-element lists of key/value pairs. For i = 3 or 4, the list elements are alternative keys and values. Sorting is by keys for i odd, by values for i even.
+#@ table.sort-2 required sort(T, 2) is a list of [key, value] lists, sorted by value
+#^ table.sort-2 book 291 Appendix D, Functions, sort(X, i)
+#" table.sort-2 For i = 1 or 2, the list elements are two-element lists of key/value pairs. For i = 3 or 4, the list elements are alternative keys and values. Sorting is by keys for i odd, by values for i even.
+#@ table.sort-3 required sort(T, 3) is a list of keys and values, alternately, sorted by key
+#^ table.sort-3 book 291 Appendix D, Functions, sort(X, i)
+#" table.sort-3 For i = 1 or 2, the list elements are two-element lists of key/value pairs. For i = 3 or 4, the list elements are alternative keys and values. Sorting is by keys for i odd, by values for i even.
+#@ table.sort-4 required sort(T, 4) is a list of keys and values, alternately, sorted by value
+#^ table.sort-4 book 291 Appendix D, Functions, sort(X, i)
+#" table.sort-4 For i = 1 or 2, the list elements are two-element lists of key/value pairs. For i = 3 or 4, the list elements are alternative keys and values. Sorting is by keys for i odd, by values for i even.
+#@ table.insert required insert(T, k, v) produces T and gives k the value v
+#^ table.insert book 282 Appendix D, Functions, insert(X, x1, x2)
+#" table.insert If X is a table, insert(X, x1, x2) inserts key x1 with value x2 into X. If X is a set, insert(X, x1) inserts x1 into X. insert(X, x1, x2) produces X.
+#@ table.insert-null required insert(T, k) gives k the null value, not the table's default
+#^ table.insert-null book 282 Appendix D, Functions, insert(X, x1, x2)
+#" table.insert-null Default: x2 &null
+#@ table.delete required delete(T, k) produces T and removes k, and produces T when k is not in T
+#^ table.delete book 279 Appendix D, Functions, delete(X, x)
+#" table.delete If X is a table, delete(X, x) deletes the element for key x from X. delete(X, x) produces X.
+#@ table.member required member(T, k) produces k if k is a key of T, and fails if it is not
+#^ table.member book 285 Appendix D, Functions, member(X, x)
+#" table.member If X is a table, member(X, x) succeeds if x is a key of an element in X but fails otherwise. member(X, x) produces x if it succeeds.
+#@ set.distinct required set(L) has the distinct values of L: set(["a", "b", "a"]) has 2 members
+#^ set.distinct book 291 Appendix D, Functions, set(L)
+#" set.distinct set(L) produces a set whose members are the distinct values in the list L.
+#@ set.sort required sort(S) is a list of the members of S in sorted order
+#^ set.sort book 291 Appendix D, Functions, sort(X, i)
+#" set.sort If X is a record, list, or set, sort(X, i) produces the values of X in sorted order.
+#@ set.insert required insert(S, x) produces S, and adds x only if it is not a member
+#^ set.insert book 282 Appendix D, Functions, insert(X, x1, x2)
+#" set.insert If X is a set, insert(X, x1) inserts x1 into X. insert(X, x1, x2) produces X.
+#@ set.delete required delete(S, x) produces S and removes x, and produces S when x is not a member
+#^ set.delete book 279 Appendix D, Functions, delete(X, x)
+#" set.delete If X is a set, delete(X, x) deletes x from X. delete(X, x) produces X.
+#@ set.member required member(S, x) produces x if x is a member of S, and fails if it is not
+#^ set.member book 285 Appendix D, Functions, member(X, x)
+#" set.member If X is a set, member(X, x) succeeds if x is a member of X but fails otherwise. member(X, x) produces x if it succeeds.
+
+procedure main()
+   local T, S, L, x, k
+
+   T := table(0)
+   x := T["way"]
+   conform_eq("table.default", image(x) || ", size " || *T, "0, size 0")
+   T := table()
+   conform_eq("table.default-null", image(T["way"]), "&null")
+   T := table(0)
+   T["way"] +:= 1
+   conform_eq("table.augmented-adds", image(T["way"]) || ", size " || *T, "1, size 1")
+
+   T := table(0)
+   T["b"] := 1
+   T["a"] := 3
+   T["c"] := 2
+   k := []
+   every put(k, key(T))
+   conform_eq("table.key", show(sort(k)), "[\"a\",\"b\",\"c\"]")
+   conform_eq("table.sort-1", show(sort(T, 1)), "[[\"a\",3],[\"b\",1],[\"c\",2]]")
+   conform_eq("table.sort-2", show(sort(T, 2)), "[[\"b\",1],[\"c\",2],[\"a\",3]]")
+   conform_eq("table.sort-3", show(sort(T, 3)), "[\"a\",3,\"b\",1,\"c\",2]")
+   conform_eq("table.sort-4", show(sort(T, 4)), "[\"b\",1,\"c\",2,\"a\",3]")
+
+   x := insert(T, "d", 4)
+   conform_eq("table.insert", (if x === T then "T" else image(x)) || ", " || image(T["d"]) || ", size " || *T, "T, 4, size 4")
+   insert(T, "e")
+   conform_eq("table.insert-null", image(T["e"]) || ", " || (image(member(T, "e")) | "not a member"), "&null, \"e\"")
+   x := delete(T, "a")
+   L := [if x === T then "T" else image(x), *T]
+   x := delete(T, "zz")
+   put(L, if x === T then "T" else image(x), *T)
+   conform_eq("table.delete", show(L), "[\"T\",4,\"T\",4]")
+   conform_eq("table.member", (image(member(T, "b")) | "fails") || ", " || (image(member(T, "a")) | "fails"), "\"b\", fails")
+
+   conform_eq("set.distinct", image(*set(["a", "b", "a"])), "2")
+   S := set([3, 1, 2])
+   conform_eq("set.sort", show(sort(S)), "[1,2,3]")
+   x := insert(S, 4)
+   L := [if x === S then "S" else image(x), *S]
+   x := insert(S, 4)
+   put(L, if x === S then "S" else image(x), *S)
+   conform_eq("set.insert", show(L), "[\"S\",4,\"S\",4]")
+   x := delete(S, 1)
+   L := [if x === S then "S" else image(x), *S]
+   x := delete(S, 9)
+   put(L, if x === S then "S" else image(x), *S)
+   conform_eq("set.delete", show(L), "[\"S\",3,\"S\",3]")
+   conform_eq("set.member", (image(member(S, 2)) | "fails") || ", " || (image(member(S, 1)) | "fails"), "2, fails")
+end
+
+# show returns a list, and the lists in it, written out in full.
+procedure show(L)
+   local s, x
+   s := ""
+   every x := !L do
+      s ||:= (if *s > 0 then "," else "") || (if type(x) == "list" then show(x) else image(x))
+   return "[" || s || "]"
+end
