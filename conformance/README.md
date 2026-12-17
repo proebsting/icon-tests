@@ -151,6 +151,7 @@ these, and the program cannot change them:
   section.  A check may have several.
 - `#"` gives the document's own words, for the citation before it.
   Copy the words exactly; check page numbers against the document.
+  (See "The rules for a check" below.)
 - `#= runerr` makes the check pass if the program stops with that
   run-time error.  The harness reads the number from standard error,
   so the check does not depend on error conversion.  Each such program
@@ -173,6 +174,52 @@ these, and the program cannot change them:
 Every check the program reports must be declared, and every declared
 check gets a line: if the program does not report it, the harness
 writes one with a `note`.
+
+### The rules for a check
+
+A check is only as good as the authority it rests on, and the reader
+of a result has only the result.  So:
+
+1. **Every check cites its authority.**  At least one `#^`, to a
+   document in `lib/documents.txt`, with the printed page (or `-` for a
+   document without pages) and the section.  What is cited depends on
+   the class:
+   - `required`, `optional`, `sysdef`: the passage that defines the
+     behaviour, or that makes it optional or leaves it to the
+     implementation.  An implementation is never the authority.
+   - `reference`: the passage that leaves the case open, and `iconsrc`
+     with the file and function of `icont` that decides it.
+   - `sensible`: the passages that the plain reading rests on.  The
+     description or comments say that the documents do not settle it,
+     and what `icont` does instead.
+2. **A citation of a document quotes it** (`#"`), except one that only
+   names the entry of a feature whose existence is checked, as in
+   `functions.icn` and `keywords/`.  Quote the document's own words,
+   without leaving anything out of the middle: quote the whole passage
+   instead.  The only liberties are ASCII for the book's typography
+   (`...` for an ellipsis, `-` for a minus sign, `*` for its asterisk,
+   straight quotes) and `opt` for the grammar's subscript.  Check that
+   the words are on the page cited.
+3. **The description says what is checked and what is expected**, in
+   terms that need no other file: `*[()] is 1`, not `empty lists`.
+4. **The comments at the top of the file say why**: the rule, where it
+   comes from if the citation alone does not make it plain, and which
+   implementations are known to differ and how.  A check whose output
+   is encoded (a list of codes, results joined together) says how to
+   read it, beside the `conform_eq`.
+5. **Expected values are literal**, not computed by the implementation
+   under test, unless the computation is the plainest Icon.
+6. **A check that passes when the program cannot be built**
+   (`#= compile-fail pass`) says so, since any failure to build passes it.
+
+`conformance/lint` checks what can be checked mechanically: that every
+check is declared once in the suite with a known class, that it cites
+a known document with a page, that every citation of the book, the
+graphics book or the release notes has a quotation (it lists the
+existence checks that lack one as warnings), and that no line refers to
+an undeclared check.  Run it before committing a check.  It cannot
+check that a quotation is exact or on its page; that is for whoever
+writes the check, with the document open.
 
 ## For other platforms
 

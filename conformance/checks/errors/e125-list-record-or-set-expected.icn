@@ -1,5 +1,7 @@
 #
 #  The run-time error 125, list, record, or set expected: the program stops with it.
+#  sortf(X, i) sorts a list, record or set of records by field i; an
+#  integer is none of those.
 #
 #@ error.125 required sortf(1, 1) is run-time error 125, list, record, or set expected
 #^ error.125 book 322 Appendix G, Error Messages, Run-Time Errors

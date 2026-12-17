@@ -73,6 +73,8 @@ procedure main()
    conform_eq("escape.hex-case", image("\xA" || "\x4A"), image("\xa" || "\x4a"))
    conform_eq("escape.control-low-bits", image("\^?"), "\"\\x1f\"")
    conform_eq("escape.control-case", image("\^a" || "\^A"), "\"\\x01\\x01\"")
+   # the codes of backspace, delete, escape, formfeed, linefeed, newline,
+   # return, tab and vertical tab, in ASCII
    conform_eq("escape.letters", codes("\b\d\e\f\l\n\r\t\v"), "8 127 27 12 10 10 13 9 11")
    conform_eq("escape.unlisted", image("\a\q"), "\"aq\"")
    conform_eq("escape.eight-nine", image("\8\9"), "\"89\"")

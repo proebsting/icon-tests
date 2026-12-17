@@ -6,6 +6,7 @@
 #^ optional.pipes book 325 Appendix H, Language Features, Pipes
 #" optional.pipes Pipes and the "p" option for the open() function generally are supported only on UNIX platforms.
 #^ optional.pipes book 140 Chapter 11, Input and Output, Pipes
+#" optional.pipes On systems that support pipes, a command string can be opened as a pipe by using the open option "p".
 #= no-result absent
 
 procedure main()

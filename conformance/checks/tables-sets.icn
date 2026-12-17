@@ -36,7 +36,7 @@
 #" table.insert-null Default: x2 &null
 #@ table.delete required delete(T, k) produces T and removes k, and produces T when k is not in T
 #^ table.delete book 279 Appendix D, Functions, delete(X, x)
-#" table.delete If X is a table, delete(X, x) deletes the element for key x from X. delete(X, x) produces X.
+#" table.delete If X is a set, delete(X, x) deletes x from X. If X is a table, delete(X, x) deletes the element for key x from X. delete(X, x) produces X.
 #@ table.member required member(T, k) produces k if k is a key of T, and fails if it is not
 #^ table.member book 285 Appendix D, Functions, member(X, x)
 #" table.member If X is a table, member(X, x) succeeds if x is a key of an element in X but fails otherwise. member(X, x) produces x if it succeeds.
@@ -51,10 +51,10 @@
 #" set.insert If X is a set, insert(X, x1) inserts x1 into X. insert(X, x1, x2) produces X.
 #@ set.delete required delete(S, x) produces S and removes x, and produces S when x is not a member
 #^ set.delete book 279 Appendix D, Functions, delete(X, x)
-#" set.delete If X is a set, delete(X, x) deletes x from X. delete(X, x) produces X.
+#" set.delete If X is a set, delete(X, x) deletes x from X. If X is a table, delete(X, x) deletes the element for key x from X. delete(X, x) produces X.
 #@ set.member required member(S, x) produces x if x is a member of S, and fails if it is not
 #^ set.member book 285 Appendix D, Functions, member(X, x)
-#" set.member If X is a set, member(X, x) succeeds if x is a member of X but fails otherwise. member(X, x) produces x if it succeeds.
+#" set.member If X is a set, member(X, x) succeeds if x is a member of X but fails otherwise. If X is a table, member(X, x) succeeds if x is a key of an element in X but fails otherwise. member(X, x) produces x if it succeeds.
 
 procedure main()
    local T, S, L, x, k

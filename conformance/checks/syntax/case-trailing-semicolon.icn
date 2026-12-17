@@ -4,7 +4,9 @@
 #  in a case-list is always followed by another clause.  (On separate
 #  lines no semicolon is inserted before the closing brace, since a
 #  brace does not begin an expression.)  The check passes if the program
-#  cannot be built.
+#  cannot be built, for whatever reason: the harness cannot tell a syntax
+#  error from any other failure to build, so look at the result's note,
+#  which has the first line of the translator's complaint.
 #
 #@ syntax.case-trailing-semicolon required case 1 of { 1: e; } is a syntax error
 #^ syntax.case-trailing-semicolon book 251 Appendix A, Syntax, case-list

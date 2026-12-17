@@ -1,5 +1,7 @@
 #
 #  The run-time error 126, list or record expected: the program stops with it.
+#  i ! X, with an integer on the left, produces X[i] of a list or record
+#  X (Appendix D, x1 ! X); a string is neither.
 #
 #@ error.126 required 1 ! "abc" is run-time error 126, list or record expected
 #^ error.126 book 322 Appendix G, Error Messages, Run-Time Errors

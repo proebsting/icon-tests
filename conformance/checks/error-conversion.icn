@@ -7,6 +7,7 @@
 #^ error.converts book 307 Appendix D, Keywords, &error
 #" error.converts If the value of &error is nonzero, a run-time error is converted to expression failure and &error is decremented.
 #^ error.converts book 189 Chapter 16, Errors and Diagnostic Facilities, Error Conversion
+#" error.converts If the value of &error is nonzero, errors are treated as failure of expression evaluation and &error is decremented.
 #@ error.decrements required &error is decremented by a converted error
 #^ error.decrements book 307 Appendix D, Keywords, &error
 #" error.decrements If the value of &error is nonzero, a run-time error is converted to expression failure and &error is decremented.

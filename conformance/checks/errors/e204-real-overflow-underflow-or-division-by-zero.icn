@@ -1,5 +1,7 @@
 #
 #  The run-time error 204, real overflow, underflow, or division by zero: the program stops with it.
+#  The product is past the largest real.  An implementation whose reals
+#  are IEEE doubles, and that does not check, gives infinity instead.
 #
 #@ error.204 required 1.0e308 * 10.0 is run-time error 204, real overflow, underflow, or division by zero
 #^ error.204 book 322 Appendix G, Error Messages, Run-Time Errors

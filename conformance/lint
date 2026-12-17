@@ -1,0 +1,73 @@
+#!/bin/sh
+#
+#  conformance/lint [check.icn ...] -- check the declarations of the
+#  conformance checks against "The rules for a check" in README.md.
+#
+#  With no checks named, it reads every .icn file under
+#  conformance/checks.  It writes one line for each problem, and exits
+#  with status 1 if there are errors.  Warnings (an existence check that
+#  cites without quoting) do not change the status.
+#
+#  It cannot tell whether a quotation is exact or on the page it cites.
+
+here=$(cd "$(dirname "$0")" && pwd)
+if [ $# -eq 0 ]; then
+    set -- $(cd "$here" && find checks -name '*.icn' | sort)
+    cd "$here" || exit 2
+fi
+
+awk '
+function err(s) { print FILENAME ":" FNR ": error: " s; nerr++ }
+function warn(where, s) { print where ": warning: " s; nwarn++ }
+# a citation without its quotation, when the next line is not one
+function endcite() {
+    if (open != "" && quoted == 0)
+        if (opendoc == "book" || opendoc == "gbook" || opendoc == "relnotes")
+            unquoted[openid] = unquoted[openid] " " openwhere
+    open = ""
+}
+FILENAME == ARGV[1] { split($0, f, "\t"); doc[f[1]] = 1; next }
+FNR == 1 { endcite(); delete local }
+/^#@ / {
+    endcite()
+    id = $2
+    if (NF < 4) err("#@ " id ": no description")
+    if ($3 !~ /^(required|optional|sysdef|reference|sensible)$/)
+        err("#@ " id ": unknown class " $3)
+    if (id in where) err("#@ " id ": declared already, at " where[id])
+    where[id] = FILENAME ":" FNR
+    local[id] = 1
+    cites[id] = 0
+    next
+}
+/^#\^ / {
+    endcite()
+    if (!($2 in local)) { err("#^ " $2 ": not declared in this file"); next }
+    if (!($3 in doc)) err("#^ " $2 ": " $3 " is not in lib/documents.txt")
+    if ($4 !~ /^([0-9]+|-)$/) err("#^ " $2 ": page " $4 " is neither a number nor -")
+    if (NF < 5) err("#^ " $2 ": no section")
+    cites[$2]++
+    open = 1; openid = $2; opendoc = $3; openwhere = FILENAME ":" FNR; quoted = 0
+    next
+}
+/^#" / {
+    if (!($2 in local)) err("#\" " $2 ": not declared in this file")
+    else if (open == "" || openid != $2) err("#\" " $2 ": does not follow a citation of " $2)
+    else quoted = 1
+    next
+}
+/^#= runerr / {
+    endcite()
+    if (!($3 in local)) err("#= runerr " $3 ": not declared in this file")
+    next
+}
+{ endcite() }
+END {
+    endcite()
+    for (id in where) {
+        if (cites[id] == 0) { print where[id] ": error: " id ": cites no document"; nerr++ }
+        if (id in unquoted) warn(where[id], id ": cites without quoting, at" unquoted[id])
+    }
+    printf "%d checks, %d errors, %d warnings\n", length(where), nerr, nwarn
+    exit nerr > 0
+}' "$here/lib/documents.txt" "$@"

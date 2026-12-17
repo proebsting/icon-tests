@@ -1,5 +1,8 @@
 #
 #  The run-time error 207, invalid field name: the program stops with it.
+#  q(1) is a record of type q, whose only field is b, not a: a field
+#  reference that is valid for some record type (r has a) but not for the
+#  one it gets is a run-time error, not a compile-time one.
 #
 #@ error.207 required q(1).a is run-time error 207, invalid field name
 #^ error.207 book 322 Appendix G, Error Messages, Run-Time Errors

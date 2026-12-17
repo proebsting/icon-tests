@@ -1,5 +1,7 @@
 #
 #  The run-time error 500, program malfunction: the program stops with it.
+#  runerr(500) forces it; the book gives 500 the text "program
+#  malfunction" for this use (Chapter 16, p. 190).
 #
 #@ error.500 required runerr(500) is run-time error 500, program malfunction
 #^ error.500 book 322 Appendix G, Error Messages, Run-Time Errors

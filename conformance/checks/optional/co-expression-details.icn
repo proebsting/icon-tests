@@ -29,6 +29,7 @@ procedure main()
    x := 3
    conform_eq("coexp.locals-copied", image(@C) | "fails", "2")
 
+   # for each of three activations, its result (or "fails") and then *C
    C := create 1 to 2
    s := image(*C)
    every 1 to 3 do

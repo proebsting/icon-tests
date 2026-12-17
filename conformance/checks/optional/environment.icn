@@ -8,6 +8,7 @@
 #" optional.environment If environment variables are not supported, getenv( ) fails.
 #@ optional.environment-unset optional getenv of a variable that is not set fails
 #^ optional.environment-unset book 282 Appendix D, Functions, getenv(s1)
+#" optional.environment-unset getenv(s1) produces the value of the environment variable s1, but fails if s1 is not set.
 #= no-result absent
 
 procedure main()

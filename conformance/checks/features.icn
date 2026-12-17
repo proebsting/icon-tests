@@ -19,7 +19,8 @@
 #@ features.graphics required &features has "graphics" if and only if the graphics functions (DrawLine) are there
 #^ features.graphics book 326 Appendix H, Determining Features
 #" features.graphics The keyword &features generates strings listing the features available in an implementation.
-#^ features.graphics gbook - the keyword &features
+#^ features.graphics gbook 373 Appendix B, Preprocessing, Predefined Names (GRAPHICS: graphics)
+#" features.graphics Each potential predefined name corresponds to one of the values produced by the keyword &features. If a feature is present, the name is defined with a value of 1. If a feature is absent, the name is not defined.
 #@ sysdef.features sysdef what &features generates
 #^ sysdef.features book 308 Appendix D, Keywords, &features
 #" sysdef.features The value of &features generates strings identifying the features of the executing version of Icon.

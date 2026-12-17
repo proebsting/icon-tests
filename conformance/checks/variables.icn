@@ -13,6 +13,7 @@
 #" display.local display(i, f) writes the image of the current co-expression and the values of the local variables in the current procedure call.
 #@ name.local required name(v) is "v" for a local v
 #^ name.local book 286 Appendix D, Functions, name(v)
+#" name.local name(v) produces the name of the variable v. If v is an identifier or a keyword that is a variable, the name of the identifier or keyword is produced.
 
 global v
 
