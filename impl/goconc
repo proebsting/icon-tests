@@ -1,8 +1,8 @@
 # Adapter for gocon's translator: goconc translates the program to Go,
 # which is built in gocon's module.  GOCON is the directory of gocon's
 # sources (by default, gocon beside this repository), and GOCONC names
-# goconc, if it is not goconc on the search path.  (JCONT, which names
-# Jcon's jcont here, means another thing to goconc, so it is not passed.)
+# goconc, if it is not goconc on the search path.  (ICONF, if it is set,
+# would have goconc run iconf as its front end, so it is not passed.)
 IMPL=gocon
 CONFIG=goconc
 build() {
@@ -10,7 +10,7 @@ build() {
     mkdir -p "$gocon/_build" && go=$(mktemp -d "$gocon/_build/adapter.XXXXXX") || return 1
     exe=$2
     case $exe in /*) ;; *) exe=$(pwd)/$exe;; esac
-    (unset JCONT; "${GOCONC:-goconc}" -o "$go/main.go" "$1") &&
+    (unset ICONF ITRAN; "${GOCONC:-goconc}" -o "$go/main.go" "$1") &&
         (cd "$go" && go build -o "$exe" .)
     status=$?
     rm -rf "$go"
