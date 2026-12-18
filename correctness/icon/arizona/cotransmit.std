@@ -1,0 +1,104 @@
+otransmit.icn:   11  | main; co-expression_1 : &null @ co-expression_4
+otransmit.icn:   10  | output()
+otransmit.icn:   27  | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:    8  | | word()
+otransmit.icn:   17  | | | word; co-expression_2 : &null @ co-expression_3
+otransmit.icn:    9  | | | reader()
+otransmit.icn:   23  | | | | reader; co-expression_3 : "Version 7 of Ico..." @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "Version" @ co-expression_4
+Version
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "of" @ co-expression_4
+of
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "Icon" @ co-expression_4
+Icon
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "corrects" @ co-expression_4
+corrects
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "a" @ co-expression_4
+a
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "number" @ co-expression_4
+number
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "of" @ co-expression_4
+of
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "problems" @ co-expression_4
+problems
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   17  | | | | word; co-expression_2 : &null @ co-expression_3
+otransmit.icn:   23  | | | | reader; co-expression_3 : "with co-expressi..." @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "with" @ co-expression_4
+with
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "co" @ co-expression_4
+co
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "expressions" @ co-expression_4
+expressions
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "that" @ co-expression_4
+that
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "existed" @ co-expression_4
+existed
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "in" @ co-expression_4
+in
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "previous" @ co-expression_4
+previous
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   17  | | | | word; co-expression_2 : &null @ co-expression_3
+otransmit.icn:   23  | | | | reader; co-expression_3 : "versions. The mo..." @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "versions" @ co-expression_4
+versions
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "The" @ co-expression_4
+The
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "most" @ co-expression_4
+most
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "significant" @ co-expression_4
+significant
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "one" @ co-expression_4
+one
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "is" @ co-expression_4
+is
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "proper" @ co-expression_4
+proper
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   17  | | | | word; co-expression_2 : &null @ co-expression_3
+otransmit.icn:   23  | | | | reader; co-expression_3 : "handling of co-e..." @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "handling" @ co-expression_4
+handling
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "of" @ co-expression_4
+of
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "co" @ co-expression_4
+co
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "expression" @ co-expression_4
+expression
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "return" @ co-expression_4
+return
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   19  | | | | word; co-expression_2 : "points" @ co-expression_4
+points
+otransmit.icn:   27  | | | | output; co-expression_4 : &null @ co-expression_2
+otransmit.icn:   17  | | | | word; co-expression_2 : &null @ co-expression_3
+otransmit.icn:   24  | | | reader failed
+otransmit.icn:    9  | | | main; co-expression_3 failed to co-expression_2
+otransmit.icn:   20  | | word failed
+otransmit.icn:    8  | | main; co-expression_2 failed to co-expression_4
+otransmit.icn:   28  | | output; co-expression_4 : &null @ co-expression_1
+otransmit.icn:   12  | main failed

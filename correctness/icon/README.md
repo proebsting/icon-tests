@@ -42,19 +42,18 @@ own.
 | `techo` | `icon` | |
 | `tprintf` | `icon` | |
 | `traps` | `icon` | |
-| `var` | `icon` | |
+| `variable` | `icon` | `var` in Icon's suite |
 | `checkfpc` | `icon/arizona` | how reals are written, which the book leaves to the implementation; the program says so itself |
+| `cotransmit` | `icon/arizona` | `transmit` in Icon's suite; the layout of `icont`'s trace |
 | `ilib` | `icon/arizona` | `simage` writes the elements of a set in the order they have in Arizona's Icon |
 | `kwds` | `icon/arizona` | `&features`, `&collections`, `&regions`, the values of the keywords for mouse events, and `&progname` |
 | `overflow` | `icon/arizona` | the overflow of reals, which it takes to be IEEE doubles, and how reals are written |
 | `recent` | `icon/arizona` | it reads a directory with `open(".")`, and names the files of Icon's `tests/general`; Jcon's version is in `not-run` |
 | `tracer` | `icon/arizona` | the layout of `icont`'s trace, as in the group `messages` |
-| `transmit` | `icon/arizona` | the layout of `icont`'s trace |
 | `cfuncs` | `not-run` | it loads functions written in C (`ipl/cfuncs`) with `loadfunc` |
 | `extlvals` | `not-run` | it loads functions written in C, and uses their external values |
 
-The names `var` and `transmit` are also those of programs in `messages`
-and `language`, and `kwds`, `lgint` and `recent` those of Jcon's
+The names `kwds`, `lgint` and `recent` are also those of Jcon's
 versions in `not-run`.
 
 ## What was changed
@@ -75,6 +74,11 @@ except as follows:
 - In `kwds.std`, the line for `&progname` is `./kwds.exe`, not `./kwds`.
   That is the name by which `correctness/run` runs it.  `icont` wrote the
   new line.
+- `var` and `transmit` are renamed `variable` and `cotransmit`, since
+  `messages` and `language` have programs of those names.  The trace
+  that `cotransmit` writes names its file, so `icont` wrote its `.std`
+  again.  That differs only there: a trace gives the last 13
+  characters of the file's name, `otransmit.icn`.
 
 `icont` 9.5.25a gives each program's `.std` exactly, under
 `correctness/run`.
