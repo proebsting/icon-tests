@@ -1,0 +1,22 @@
+sortf(1, 1): error 125, 1
+sortf("abc", 1): error 125, "abc"
+sortf(table_1(0), 1): error 125, table_1(0)
+sortf(&null, 1): error 125, &null
+sortf('xy', 1): error 125, 'xy'
+error 125
+error 125
+error 101
+error 205
+record r_1(2)
+record r_2(2)
+3
+4
+record r_4(2)
+
+Run-time error 125
+File errsortf.icn; Line 28
+list, record, or set expected
+offending value: table_4(0)
+Traceback:
+main()
+sortf(table_4(0),2) from line 28 in errsortf.icn

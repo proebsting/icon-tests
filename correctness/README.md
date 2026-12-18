@@ -12,7 +12,7 @@ its standard error together.  A program passes if it writes exactly that.
 | `jcon` | 81 | Jcon's test suite, much of which is that of Icon 9 |
 | `icon` | 13 | programs of Icon 9's own test suite that Jcon's lacks |
 | `icon/arizona` | 7 | more of those, whose output depends on Arizona's Icon or on the machine |
-| `messages` | 81 | run-time errors, tracebacks, `&trace`, `display` and `&dump`, with the text that `icont` writes |
+| `messages` | 83 | run-time errors, tracebacks, `&trace`, `display` and `&dump`, with the text that `icont` writes |
 
 `language`, `jcon` and `icon` are run if no group is named.
 `icon/arizona` and `messages` must be asked for:

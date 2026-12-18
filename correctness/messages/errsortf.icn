@@ -1,0 +1,29 @@
+#  sortf(x, i) sorts a list, record or set.  Anything else is run-time
+#  error 125, a table among them, and x is checked before i is: Icon's
+#  sortf looks at the type of x first (fmisc.r).
+
+record r(a, b)
+
+procedure main()
+   local x
+   &error := -1
+   every x := 1 | "abc" | table() | &null | 'xy' do {
+      write(image(sortf(x, 1)) | ("sortf(" || image(x) || ", 1): error " ||
+         &errornumber || ", " || image(&errorvalue)))
+      &error := -1
+   }
+   # x is checked first, so a bad i in sortf(table(), i) is not seen
+   write(image(sortf(table(), "x")) | ("error " || &errornumber))
+   &error := -1
+   write(image(sortf(table(), 0)) | ("error " || &errornumber))
+   &error := -1
+   # with a list, record or set, i is checked
+   write(image(sortf([], "x")) | ("error " || &errornumber))
+   &error := -1
+   write(image(sortf(set(), 0)) | ("error " || &errornumber))
+   &error := -1
+   every x := [r(2, 1), r(1, 2)] | r(3, 4) | set([r(5, 6)]) do
+      every write(image(!sortf(x, 2)))
+   &error := 0
+   sortf(table(), 2)
+end

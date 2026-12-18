@@ -1,0 +1,7 @@
+#  A program with no procedure main is built, and stops with run-time
+#  error 117 when it starts, "in startup code": the book counts the
+#  error among those of run time (Appendix G), not of translation.
+
+procedure notmain()
+   write("notmain is not called")
+end
